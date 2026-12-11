@@ -1,0 +1,82 @@
+# Pages CMS (app.pagescms.org) — telefondan günlük paylaşımı.
+# Alan adları src/lib/sema.ts içindeki gunlukSemasi ile aynı olmalı (tests/unit/cms.test.ts denetler).
+media:
+  input: src/assets/gunluk
+  output: ../../assets/gunluk
+  extensions: [jpg, jpeg, png, webp]
+  maxsize: 5MB
+  rename: safe
+
+content:
+  - name: gunluk
+    label: Günlük
+    type: collection
+    path: src/content/gunluk
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [baslik, alan, tarih]
+      primary: baslik
+      sort: [tarih]
+      default:
+        sort: tarih
+        order: desc
+    fields:
+      - name: baslik
+        label: Başlık
+        type: string
+        required: true
+      - name: tarih
+        label: Tarih
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: alan
+        label: Alan
+        type: select
+        required: true
+        options:
+          values:
+            - { value: hakem, label: "⚽ Hakemlik" }
+            - { value: genclik, label: "🌍 Erasmus+ / ESC" }
+            - { value: muhendis, label: "💻 Mühendislik" }
+            - { value: mihmandar, label: "🤝 Mihmandarlık" }
+            - { value: yz, label: "✨ Yapay zekâ" }
+      - name: fotograflar
+        label: Fotoğraflar
+        description: "En fazla 4 fotoğraf, her biri en fazla 5 MB. JPG, PNG ya da WebP."
+        type: object
+        list:
+          max: 4
+        fields:
+          - name: src
+            label: Fotoğraf
+            type: image
+            required: true
+          - name: alt
+            label: Fotoğrafta ne var?
+            description: "Görme engelli ziyaretçiler için kısa bir açıklama."
+            type: string
+            required: true
+      - name: izin
+        label: "Fotoğraftaki kişilerden izin aldım; reşit olmayanların yüzü görünmüyor."
+        description: "**İşaretlenmezse paylaşım yayınlanmaz.**"
+        type: boolean
+        required: true
+        default: false
+      - name: body
+        label: Metin
+        type: rich-text
+        options:
+          format: markdown
+      - name: baslik_en
+        label: İngilizce başlık (boş bırakılabilir)
+        type: string
+      - name: metin_en
+        label: İngilizce metin (boş bırakılabilir)
+        type: text
+      - name: taslak
+        label: Taslak
+        type: boolean
+        hidden: true
+        default: false
