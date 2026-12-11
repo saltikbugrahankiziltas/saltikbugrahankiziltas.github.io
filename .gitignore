@@ -1,0 +1,9 @@
+node_modules/
+dist/
+dist-fikstur/
+.astro/
+.superpowers/
+test-results/
+playwright-report/
+.env*
+.DS_Store
