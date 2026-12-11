@@ -21,6 +21,7 @@ const digerDil: Dil = dil === 'tr' ? 'en' : 'tr';
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{baslik}</title>
     <meta name="description" content={aciklama} />
+    <script is:inline>try{if(localStorage.getItem('hareket')==='durdu')document.documentElement.dataset.hareket='durdu'}catch(e){}</script>
     <slot name="head" />
   </head>
   <body>
@@ -32,7 +33,7 @@ const digerDil: Dil = dil === 'tr' ? 'en' : 'tr';
           <li class="genis"><a href={yol(dil, '/#alanlar')}>{t(dil, 'alanlar')}</a></li>
           <li class="genis"><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
           <li class="genis"><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
-          <li><slot name="menu-ek" /></li>
+          <li><button type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button></li>
           <li><a href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a></li>
         </ul>
       </nav>
@@ -40,5 +41,8 @@ const digerDil: Dil = dil === 'tr' ? 'en' : 'tr';
     <main id="icerik">
       <slot />
     </main>
+    <script>
+      import '../scripts/hareket.ts';
+    </script>
   </body>
 </html>
