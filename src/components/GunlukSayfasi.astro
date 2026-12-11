@@ -1,0 +1,44 @@
+---
+import Taban from '../layouts/Taban.astro';
+import GunlukKart from './GunlukKart.astro';
+import { YONLER, TEMA } from '../lib/yonler';
+import { yonKayitlari, gunlukOgeleri } from '../lib/veri';
+import { t, yol, type Dil } from '../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const kayitlar = await yonKayitlari(dil);
+const ogeler = await gunlukOgeleri(dil);
+---
+<Taban dil={dil} baslik={`${t(dil, 'gunluk')} · Saltık`} sayfaYolu="/gunluk/">
+  <section class="sayfa-bas">
+    <div class="wrap">
+      <h1>{t(dil, 'gunluk')}</h1>
+      <nav class="filtre" aria-label={t(dil, 'filtre')}>
+        {YONLER.map((y) => (
+          <a class="yon-dugme" data-alan={y} href={y === 'hepsi' ? yol(dil, '/gunluk/') : yol(dil, `/gunluk/?alan=${y}`)}>
+            <span aria-hidden="true">{TEMA[y].emoji} </span>{y === 'hepsi' ? t(dil, 'hepsi') : kayitlar[y].alanAdi}
+          </a>
+        ))}
+      </nav>
+      <p class="gunluk-bos" id="gunluk-bos" hidden={ogeler.length > 0}>{t(dil, 'ilkPaylasimYakinda')}</p>
+      <div class="gunluk-liste">
+        {ogeler.map((o) => <GunlukKart oge={o} dil={dil} alanAdi={kayitlar[o.alan].alanAdi} />)}
+      </div>
+    </div>
+  </section>
+  <script>
+    import { yonuCoz } from '../lib/yonler';
+    const alan = yonuCoz(new URLSearchParams(location.search).get('alan'));
+    const kartlar = [...document.querySelectorAll<HTMLElement>('.gunluk-kart')];
+    let sayi = 0;
+    kartlar.forEach((k) => {
+      k.hidden = alan !== 'hepsi' && k.dataset.alan !== alan;
+      if (!k.hidden) sayi++;
+    });
+    const bos = document.getElementById('gunluk-bos');
+    if (bos) bos.hidden = sayi > 0;
+    document.querySelectorAll<HTMLElement>('.filtre a').forEach((a) => {
+      if (a.dataset.alan === alan) a.setAttribute('aria-current', 'true');
+    });
+  </script>
+</Taban>

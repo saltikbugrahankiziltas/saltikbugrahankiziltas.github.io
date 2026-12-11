@@ -1,0 +1,35 @@
+---
+import { getEntry } from 'astro:content';
+import Taban from '../layouts/Taban.astro';
+import TaslakRozeti from './TaslakRozeti.astro';
+import { t, type Dil } from '../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const cv = (await getEntry('cv', dil))!.data;
+const kalemler = [
+  { b: t(dil, 'deneyim'), l: cv.deneyim },
+  { b: t(dil, 'egitim'), l: cv.egitim },
+  { b: t(dil, 'gonulluluk'), l: cv.gonulluluk },
+];
+---
+<Taban dil={dil} baslik={`${t(dil, 'cv')} · Saltık`} sayfaYolu="/cv/">
+  <section class="sayfa-bas">
+    <div class="wrap">
+      <h1>{t(dil, 'cv')}<TaslakRozeti dil={dil} goster={cv.taslak} /></h1>
+      {kalemler.map(({ b, l }) => (
+        <>
+          <h2>{b}</h2>
+          <ul class="cv-liste">
+            {l.map((x) => (
+              <li><strong>{x.baslik}</strong> · <span class="kurum">{x.kurum}</span> · <span class="kurum">{x.tarih}</span>{x.aciklama && <p>{x.aciklama}</p>}</li>
+            ))}
+          </ul>
+        </>
+      ))}
+      <h2>{t(dil, 'sertifikalar')}</h2>
+      <ul class="cv-liste">{cv.sertifikalar.map((s) => <li><strong>{s.ad}</strong> · <span class="kurum">{s.kurum}</span> · <span class="kurum">{s.yil}</span></li>)}</ul>
+      <h2>{t(dil, 'diller')}</h2>
+      <ul class="cv-liste">{cv.diller.map((d) => <li><strong>{d.dil}</strong> · <span class="kurum">{d.seviye}</span></li>)}</ul>
+    </div>
+  </section>
+</Taban>

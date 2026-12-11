@@ -1,0 +1,9 @@
+---
+import AlanSayfasi from '../../../components/AlanSayfasi.astro';
+import { YONLER, type Yon } from '../../../lib/yonler';
+export function getStaticPaths() {
+  return YONLER.filter((y) => y !== 'hepsi').map((yon) => ({ params: { yon } }));
+}
+const yon = Astro.params.yon as Exclude<Yon, 'hepsi'>;
+---
+<AlanSayfasi dil="en" yon={yon} />

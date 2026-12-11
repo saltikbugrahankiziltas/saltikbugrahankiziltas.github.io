@@ -1,0 +1,50 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Motif from './Motif.astro';
+import Alanlar from './Alanlar.astro';
+import GunlukKart from './GunlukKart.astro';
+import TaslakRozeti from './TaslakRozeti.astro';
+import { TEMA, type Yon } from '../lib/yonler';
+import { yonKayitlari, gunlukOgeleri } from '../lib/veri';
+import { gunlukFiltrele } from '../lib/gunluk';
+import { t, type Dil } from '../lib/i18n';
+interface Props { dil: Dil; yon: Exclude<Yon, 'hepsi'> }
+const { dil, yon } = Astro.props;
+const kayitlar = await yonKayitlari(dil);
+const k = kayitlar[yon];
+const ogeler = gunlukFiltrele(await gunlukOgeleri(dil), yon);
+---
+<Taban dil={dil} yon={yon} baslik={`${k.alanAdi} · Saltık`} aciklama={k.kisaOzet} sayfaYolu={`/alanlar/${yon}/`}>
+  <section class="giris" aria-labelledby="alan-baslik" style="min-height:70vh">
+    <Motif tur={TEMA[yon].motif} />
+    <div class="gunes" aria-hidden="true"></div><div class="ufuk" aria-hidden="true"></div>
+    <div class="yansima" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <p class="yazan"><span aria-hidden="true">{TEMA[yon].emoji} </span>{k.alanAdi}</p>
+      <h1 id="alan-baslik" set:html={k.girisBaslikHtml} />
+      <p class="giris-alt">{k.girisAlt}</p>
+    </div>
+  </section>
+  <section class="bolum">
+    <div class="wrap">
+      <h2><span set:html={k.hakkimdaBaslikHtml} /><TaslakRozeti dil={dil} goster={k.taslak} /></h2>
+      <div class="hakkimda-govde" set:html={k.hakkimdaHtml} />
+    </div>
+  </section>
+  <section class="bolum" aria-labelledby="alan-gunluk">
+    <div class="wrap">
+      <h2 id="alan-gunluk">{t(dil, 'buAlandaPaylasim')}</h2>
+      {ogeler.length === 0 ? (
+        <p class="gunluk-bos" id="gunluk-bos">{t(dil, 'ilkPaylasimYakinda')}</p>
+      ) : (
+        <div class="gunluk-liste">{ogeler.map((o) => <GunlukKart oge={o} dil={dil} alanAdi={k.alanAdi} />)}</div>
+      )}
+    </div>
+  </section>
+  <section class="bolum" aria-labelledby="diger-alanlar">
+    <div class="wrap">
+      <h2 id="diger-alanlar">{t(dil, 'digerAlanlar')}</h2>
+      <Alanlar dil={dil} kayitlar={kayitlar} haric={yon} />
+    </div>
+  </section>
+</Taban>
