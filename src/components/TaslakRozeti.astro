@@ -1,0 +1,6 @@
+---
+import { t, type Dil } from '../lib/i18n';
+interface Props { dil: Dil; goster: boolean; id?: string }
+const { dil, goster, id } = Astro.props;
+---
+<span class="taslak-rozeti" id={id} hidden={!goster}>{t(dil, 'taslak')}</span>

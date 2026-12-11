@@ -1,0 +1,7 @@
+---
+import { motifSvg } from '../lib/motif';
+import type { Motif } from '../lib/yonler';
+interface Props { tur: Motif }
+const { tur } = Astro.props;
+---
+<svg class="motif" id="motif" aria-hidden="true" focusable="false" set:html={motifSvg(tur)}></svg>

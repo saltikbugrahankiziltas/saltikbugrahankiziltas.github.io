@@ -1,0 +1,18 @@
+---
+import { ILETISIM } from '../data/site';
+import { t, type Dil } from '../lib/i18n';
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const baglantilar = [
+  ILETISIM.eposta && { href: `mailto:${ILETISIM.eposta}`, ad: `✉ ${t(dil, 'eposta')}` },
+  ILETISIM.linkedin && { href: ILETISIM.linkedin, ad: 'LinkedIn' },
+  ILETISIM.instagram && { href: ILETISIM.instagram, ad: 'Instagram' },
+].filter(Boolean) as { href: string; ad: string }[];
+---
+{baglantilar.length > 0 ? (
+  <div class="iletisim-baglantilar">
+    {baglantilar.map((b) => <a href={b.href} rel="me">{b.ad}</a>)}
+  </div>
+) : (
+  <p style="color:var(--mut)">{t(dil, 'iletisimYakinda')}</p>
+)}

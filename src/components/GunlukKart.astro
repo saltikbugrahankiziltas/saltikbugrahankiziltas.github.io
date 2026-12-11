@@ -1,0 +1,22 @@
+---
+import { Image } from 'astro:assets';
+import type { GunlukOge } from '../lib/gunluk';
+import { TEMA } from '../lib/yonler';
+import { t, type Dil } from '../lib/i18n';
+interface Props { oge: GunlukOge; dil: Dil; alanAdi: string; gizli?: boolean }
+const { oge, dil, alanAdi, gizli = false } = Astro.props;
+const tarih = new Intl.DateTimeFormat(dil === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(oge.tarih);
+---
+<article class="gunluk-kart" data-alan={oge.alan} hidden={gizli}>
+  {oge.foto ? (
+    <Image class="gorsel" src={oge.foto} alt={oge.alt ?? ''} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 320px" />
+  ) : (
+    <div class="gorsel yer-tutucu" aria-hidden="true">{TEMA[oge.alan].emoji}</div>
+  )}
+  <div class="ic" lang={oge.ceviriYok ? 'tr' : undefined}>
+    <div class="meta">{TEMA[oge.alan].emoji} {alanAdi} · <time datetime={oge.tarih.toISOString().slice(0, 10)}>{tarih}</time></div>
+    <h3>{oge.baslik}</h3>
+    <p>{oge.ozet}</p>
+  </div>
+  {oge.ceviriYok && <div class="ic ceviri" style="padding-top:0">{t(dil, 'turkce')}</div>}
+</article>

@@ -1,0 +1,117 @@
+---
+import Taban from '../layouts/Taban.astro';
+import Motif from './Motif.astro';
+import YakaKarti from './YakaKarti.astro';
+import Alanlar from './Alanlar.astro';
+import GunlukKart from './GunlukKart.astro';
+import Iletisim from './Iletisim.astro';
+import TaslakRozeti from './TaslakRozeti.astro';
+import { YONLER, TEMA, type Yon } from '../lib/yonler';
+import { motifSvg } from '../lib/motif';
+import { yonKayitlari, gunlukOgeleri } from '../lib/veri';
+import { t, yol, type Dil, type Anahtar } from '../lib/i18n';
+
+interface Props { dil: Dil }
+const { dil } = Astro.props;
+const kayitlar = await yonKayitlari(dil);
+const ogeler = await gunlukOgeleri(dil);
+const hepsi = kayitlar.hepsi;
+const ilk = ogeler[0];
+
+const DUGME: Record<Yon, Anahtar> = {
+  hepsi: 'dugmeHepsi', hakem: 'dugmeHakem', genclik: 'dugmeGenclik', muhendis: 'dugmeMuhendis', mihmandar: 'dugmeMihmandar', yz: 'dugmeYz',
+};
+
+// İstemci betiğinin yön değiştirirken kullandığı veri.
+const veri = {
+  dil,
+  metin: {
+    yalnizca: t(dil, 'yalnizca'),
+    hepsiniGoster: t(dil, 'hepsiniGoster'),
+    hareketiDurdur: t(dil, 'hareketiDurdur'),
+    hareketiBaslat: t(dil, 'hareketiBaslat'),
+  },
+  yonler: Object.fromEntries(
+    YONLER.map((y) => {
+      const k = kayitlar[y];
+      const son = y === 'hepsi' ? ogeler[0] : ogeler.find((o) => o.alan === y);
+      return [y, {
+        ...k,
+        tema: TEMA[y],
+        motifHtml: motifSvg(TEMA[y].motif),
+        suSiralar: son ? { alan: kayitlar[son.alan].alanAdi, baslik: son.baslik } : null,
+      }];
+    }),
+  ),
+};
+---
+<Taban dil={dil} baslik={dil === 'tr' ? 'Saltık · Hayatın içinde, yeniye açık, insanların yanında' : 'Saltık · In the thick of life, open to the new, close to people'}>
+  <section class="giris" aria-labelledby="giris-baslik">
+    <Motif tur="yok" />
+    <div class="gunes" aria-hidden="true"></div><div class="ufuk" aria-hidden="true"></div>
+    <div class="yansima" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="wrap">
+      <p class="yazan">● {t(dil, 'bugun')} <b id="rol" data-roller={hepsi.rol}>{hepsi.rol.split('|')[0]}</b><span class="imlec" aria-hidden="true"></span></p>
+      <div aria-live="polite">
+        <h1 id="giris-baslik" set:html={hepsi.girisBaslikHtml} />
+        <p class="giris-alt" id="giris-alt">{hepsi.girisAlt}</p>
+      </div>
+      <div class="yonler" role="group" aria-label={t(dil, 'hangiSaltik')}>
+        <span class="etiket" aria-hidden="true">{t(dil, 'hangiSaltik')}</span>
+        {YONLER.map((y) => (
+          <a class="yon-dugme" data-yon={y} href={y === 'hepsi' ? yol(dil, '/') : yol(dil, `/alanlar/${y}/`)} aria-current={y === 'hepsi' ? 'true' : undefined}>
+            <span aria-hidden="true">{TEMA[y].emoji} </span>{t(dil, DUGME[y])}
+          </a>
+        ))}
+      </div>
+      <a class="su-siralar" id="su-siralar" href={yol(dil, '/gunluk/')} hidden={!ilk}>
+        <small>{t(dil, 'suSiralar')}</small>
+        <span><small id="su-siralar-alan">{ilk ? kayitlar[ilk.alan].alanAdi : ''}</small><span id="su-siralar-baslik" style="border:0;padding:0">{ilk?.baslik ?? ''}</span></span>
+      </a>
+    </div>
+  </section>
+
+  <section class="bolum" aria-labelledby="hakkimda-baslik">
+    <div class="wrap">
+      <div class="bolum-no"><code>[01]</code>{t(dil, 'hakkimda')}<hr /></div>
+      <div class="hakkimda">
+        <div>
+          <h2><span id="hakkimda-baslik" set:html={hepsi.hakkimdaBaslikHtml} /><TaslakRozeti dil={dil} goster={hepsi.taslak} id="hakkimda-taslak" /></h2>
+          <div class="hakkimda-govde" id="hakkimda-govde" set:html={hepsi.hakkimdaHtml} />
+        </div>
+        <YakaKarti dil={dil} kayit={hepsi} />
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="alanlar" aria-labelledby="alanlar-baslik">
+    <div class="wrap">
+      <div class="bolum-no"><code>[02]</code>{t(dil, 'ugrastiklarim')}<hr /></div>
+      <h2 id="alanlar-baslik" set:html={t(dil, 'ugrastiklarimBaslik')} />
+      <Alanlar dil={dil} kayitlar={kayitlar} />
+    </div>
+  </section>
+
+  <section class="bolum" id="gunlukten" aria-labelledby="gunluk-baslik">
+    <div class="wrap">
+      <div class="bolum-no"><code>[03]</code>{t(dil, 'gunluktek')}<hr /></div>
+      <h2 id="gunluk-baslik" set:html={t(dil, 'gunlukBaslik')} />
+      <p class="filtre-bilgi" id="filtre-bilgi" hidden></p>
+      <p class="gunluk-bos" id="gunluk-bos" hidden={ogeler.length > 0}>{t(dil, 'ilkPaylasimYakinda')}</p>
+      <div class="gunluk-liste">
+        {ogeler.map((o, i) => <GunlukKart oge={o} dil={dil} alanAdi={kayitlar[o.alan].alanAdi} gizli={i > 2} />)}
+      </div>
+    </div>
+  </section>
+
+  <section class="bolum" id="iletisim" aria-labelledby="iletisim-baslik">
+    <div class="wrap">
+      <div class="bolum-no"><code>[04]</code>{t(dil, 'konusalim')}<hr /></div>
+      <h2 id="iletisim-baslik" set:html={hepsi.iletisimBaslikHtml} />
+      <Iletisim dil={dil} />
+      <footer>© {new Date().getFullYear()} Saltık B. Kızıltaş</footer>
+    </div>
+  </section>
+
+  <script type="application/json" id="yon-veri" set:html={JSON.stringify(veri).replace(/</g, '\\u003c')} />
+</Taban>

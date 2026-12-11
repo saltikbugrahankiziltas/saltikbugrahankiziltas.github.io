@@ -1,21 +1,44 @@
 ---
+import '../styles/site.css';
+import { temaCss, type Yon } from '../lib/yonler';
+import { t, yol, type Dil } from '../lib/i18n';
 interface Props {
-  dil: 'tr' | 'en';
+  dil: Dil;
   baslik: string;
   aciklama?: string;
+  yon?: Yon;
+  /** Aynı sayfanın diğer dildeki yolu, ör. '/alanlar/hakem/' (önek olmadan). */
+  sayfaYolu?: string;
 }
-const { dil, baslik, aciklama } = Astro.props;
+const { dil, baslik, aciklama = t(dil, 'siteAciklama'), yon = 'hepsi', sayfaYolu = '/' } = Astro.props;
+const digerDil: Dil = dil === 'tr' ? 'en' : 'tr';
 ---
 <!doctype html>
-<html lang={dil}>
+<html lang={dil} data-yon={yon} style={temaCss(yon)}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <title>{baslik}</title>
-    {aciklama && <meta name="description" content={aciklama} />}
+    <meta name="description" content={aciklama} />
+    <slot name="head" />
   </head>
   <body>
-    <slot />
+    <a class="atla" href="#icerik">{dil === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
+    <header class="ust wrap">
+      <nav aria-label={t(dil, 'anaMenu')}>
+        <a class="marka" href={yol(dil, '/')}><i class="dot" aria-hidden="true"></i>Saltık</a>
+        <ul>
+          <li class="genis"><a href={yol(dil, '/#alanlar')}>{t(dil, 'alanlar')}</a></li>
+          <li class="genis"><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
+          <li class="genis"><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
+          <li><slot name="menu-ek" /></li>
+          <li><a href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="icerik">
+      <slot />
+    </main>
   </body>
 </html>
