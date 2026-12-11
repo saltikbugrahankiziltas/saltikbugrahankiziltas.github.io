@@ -39,7 +39,7 @@ const ogGorsel = new URL('/og.png', site).href;
     <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="theme-color" content="#0e1a2e" />
-    <script is:inline>try{if(localStorage.getItem('hareket')==='durdu')document.documentElement.dataset.hareket='durdu'}catch(e){}</script>
+    <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('hareket')==='durdu')document.documentElement.dataset.hareket='durdu'}catch(e){}</script>
     <slot name="head" />
   </head>
   <body>
@@ -51,7 +51,7 @@ const ogGorsel = new URL('/og.png', site).href;
           <li class="genis"><a href={yol(dil, '/#alanlar')}>{t(dil, 'alanlar')}</a></li>
           <li class="genis"><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
           <li class="genis"><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
-          <li><button type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button></li>
+          <li class="js-gerek"><button type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button></li>
           <li><a href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a></li>
         </ul>
       </nav>

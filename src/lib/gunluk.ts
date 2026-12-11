@@ -12,6 +12,23 @@ export interface GunlukOge {
   ceviriYok: boolean;
   foto?: ImageMetadata;
   alt?: string;
+  fotolar: { src: ImageMetadata; alt: string }[];
+  /** Metnin tamamı, HTML olarak (Günlük sayfasında gösterilir). */
+  html: string;
+}
+
+function kacir(s: string): string {
+  return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+}
+
+/** Düz metni paragraflara böler (İngilizce metin markdown değil, düz metin alanıdır). */
+function paragraflar(s: string): string {
+  return s
+    .split(/\n\s*\n/)
+    .map((p) => p.trim())
+    .filter(Boolean)
+    .map((p) => `<p>${kacir(p).replace(/\n/g, '<br>')}</p>`)
+    .join('');
 }
 
 export function gunlukSirala(oge: GunlukOge[]): GunlukOge[] {
@@ -51,5 +68,7 @@ export function gunlukDil(giris: CollectionEntry<'gunluk'>, dil: 'tr' | 'en'): G
     ceviriYok,
     foto: d.fotograflar[0]?.src,
     alt: d.fotograflar[0]?.alt,
+    fotolar: d.fotograflar,
+    html: enVar ? paragraflar(d.metin_en!) : (giris.rendered?.html ?? paragraflar(giris.body ?? '')),
   };
 }

@@ -54,7 +54,10 @@ function gunluguSuz(yon: Yon) {
   const d = document.createElement('button');
   d.type = 'button';
   d.textContent = veri.metin.hepsiniGoster;
-  d.addEventListener('click', () => yonUygula('hepsi'));
+  d.addEventListener('click', () => {
+    yonUygula('hepsi');
+    $('gunluk-baslik')?.focus();
+  });
   bilgi.append(d);
 }
 
@@ -87,7 +90,7 @@ export function yonUygula(yon: Yon, { gecmis = true, cevir = true } = {}) {
     metin('su-siralar-baslik', v.suSiralar?.baslik ?? '');
   }
 
-  document.querySelectorAll<HTMLElement>('.yon-dugme, .alan').forEach((b) => {
+  document.querySelectorAll<HTMLElement>('.yon-dugme').forEach((b) => {
     if (b.dataset.yon === yon) b.setAttribute('aria-current', 'true');
     else b.removeAttribute('aria-current');
   });
@@ -115,7 +118,8 @@ function sonraki() {
   yonUygula(YONLER[(YONLER.indexOf(gecerli) + 1) % YONLER.length]);
 }
 
-document.querySelectorAll<HTMLAnchorElement>('a.yon-dugme, a.alan').forEach((a) =>
+// Alan kartları (a.alan) gerçek bağlantıdır: kendi sayfasına gider.
+document.querySelectorAll<HTMLAnchorElement>('a.yon-dugme').forEach((a) =>
   a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     e.preventDefault();
@@ -123,6 +127,11 @@ document.querySelectorAll<HTMLAnchorElement>('a.yon-dugme, a.alan').forEach((a) 
   }),
 );
 const kart = $('yaka-karti');
+if (kart) {
+  kart.setAttribute('role', 'button');
+  kart.tabIndex = 0;
+  kart.setAttribute('aria-label', kart.dataset.etiket ?? '');
+}
 kart?.addEventListener('click', sonraki);
 kart?.addEventListener('keydown', (e) => {
   if (e.key === 'Enter' || e.key === ' ') {

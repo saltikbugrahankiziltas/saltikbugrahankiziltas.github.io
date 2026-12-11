@@ -14,11 +14,11 @@ test('hakem seçilince site değişir', async ({ page }) => {
   expect(await acc(page)).toBe('#ffd400');
 });
 
-test('alan kartı yönü değiştirir', async ({ page }) => {
+test('alan kartı kendi sayfasına gider', async ({ page }) => {
   await page.goto('/');
   await page.locator('a.alan[data-yon="genclik"]').click();
+  await expect(page).toHaveURL(/\/alanlar\/genclik\/$/);
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'genclik');
-  await expect(page).toHaveURL(/\?yon=genclik$/);
 });
 
 test('adres parametresiyle açılış', async ({ page }) => {
@@ -88,7 +88,7 @@ test.describe('fikstür @fikstur', () => {
     await page.goto('/?yon=hakem');
     await page.locator('#filtre-bilgi button').click();
     await expect(page.locator('html')).toHaveAttribute('data-yon', 'hepsi');
-    await expect(page.locator('.gunluk-kart:visible')).toHaveCount(2);
+    await expect(page.locator('.gunluk-kart:visible')).toHaveCount(3);
     await expect(page.locator('#filtre-bilgi')).toBeHidden();
   });
   test('yz yönünde şu sıralar yz paylaşımı', async ({ page }) => {

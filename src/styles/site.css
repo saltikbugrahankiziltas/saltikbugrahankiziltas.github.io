@@ -130,8 +130,17 @@ footer { padding: 30px 0; color: var(--mut); font-size: 13px; }
   .ufuk { top: calc(24% + 100px); }
   .yansima { top: calc(24% + 106px); }
 }
-html[data-hareket="durdu"] *, html[data-hareket="durdu"] *::before { animation: none !important; transition: none !important; }
+html[data-hareket="durdu"] *, html[data-hareket="durdu"] *::before,
+html:not(.js) *, html:not(.js) *::before { animation: none !important; transition: none !important; }
+html:not(.js) .js-gerek { display: none !important; }
+html { scroll-padding-top: 80px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before { animation: none !important; transition: none !important; }
   html { scroll-behavior: auto; }
 }
+
+.gunluk-kart .fotolar.coklu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px; }
+.gunluk-kart .govde p { margin: .6em 0 0; line-height: 1.6; }
+.gunluk-kart .ceviri { font-size: 13px; opacity: .85; }
+.gunluk-kart a.devami { display: inline-block; margin-top: 10px; color: var(--txt); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+.gunluk-liste:has(.tam) { grid-template-columns: 1fr; max-width: 720px; }

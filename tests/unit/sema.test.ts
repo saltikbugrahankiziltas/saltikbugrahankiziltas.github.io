@@ -1,4 +1,4 @@
-import { test, expect } from 'vitest';
+import { test, expect, describe } from 'vitest';
 import { z } from 'astro/zod';
 import { gunlukSemasi, yonSemasi, cvSemasi } from '../../src/lib/sema';
 
@@ -49,4 +49,20 @@ test('cv şeması', () => {
   const ok = { deneyim: [], egitim: [], gonulluluk: [], sertifikalar: [], diller: [], taslak: true };
   expect(cvSemasi.safeParse(ok).success).toBe(true);
   expect(cvSemasi.safeParse({ ...ok, diller: [{ dil: 'Türkçe' }] }).success).toBe(false);
+});
+
+describe('Türkçe hata mesajları', () => {
+  const s = gunlukSemasi(() => z.string());
+  const iyi = { baslik: 'a', tarih: '2026-12-01', alan: 'hakem', izin: true, fotograflar: [] };
+  const mesaj = (v: object) => {
+    const r = s.safeParse({ ...iyi, ...v });
+    expect(r.success).toBe(false);
+    return r.error!.issues.map((i) => i.message).join(' | ');
+  };
+  test('bilinmeyen alan', () => expect(mesaj({ alan: 'Hakem' })).toMatch(/Alan şunlardan biri olmalı/));
+  test('boş başlık', () => expect(mesaj({ baslik: '' })).toMatch(/Başlık boş olamaz/));
+  test('eksik başlık', () => expect(mesaj({ baslik: undefined })).toMatch(/Başlık boş olamaz/));
+  test('geçersiz tarih', () => expect(mesaj({ tarih: 'dün' })).toMatch(/Tarih geçersiz/));
+  test('eksik fotoğraf açıklaması', () =>
+    expect(mesaj({ fotograflar: [{ src: 'x.png' }] })).toMatch(/açıklama/));
 });

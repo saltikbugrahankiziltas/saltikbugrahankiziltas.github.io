@@ -22,7 +22,7 @@ const ogeler = await gunlukOgeleri(dil);
       </nav>
       <p class="gunluk-bos" id="gunluk-bos" hidden={ogeler.length > 0}>{t(dil, 'ilkPaylasimYakinda')}</p>
       <div class="gunluk-liste">
-        {ogeler.map((o) => <GunlukKart oge={o} dil={dil} alanAdi={kayitlar[o.alan].alanAdi} />)}
+        {ogeler.map((o) => <GunlukKart oge={o} dil={dil} alanAdi={kayitlar[o.alan].alanAdi} tam />)}
       </div>
     </div>
   </section>

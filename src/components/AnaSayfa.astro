@@ -95,7 +95,7 @@ const veri = {
   <section class="bolum" id="gunlukten" aria-labelledby="gunluk-baslik">
     <div class="wrap">
       <div class="bolum-no"><code>[03]</code>{t(dil, 'gunluktek')}<hr /></div>
-      <h2 id="gunluk-baslik" set:html={t(dil, 'gunlukBaslik')} />
+      <h2 id="gunluk-baslik" tabindex="-1" set:html={t(dil, 'gunlukBaslik')} />
       <p class="filtre-bilgi" id="filtre-bilgi" hidden></p>
       <p class="gunluk-bos" id="gunluk-bos" hidden={ogeler.length > 0}>{t(dil, 'ilkPaylasimYakinda')}</p>
       <div class="gunluk-liste">

@@ -47,7 +47,8 @@ test.describe('fikstür @fikstur', () => {
     await page.goto('/en/gunluk/');
     const k = page.locator('.gunluk-kart[data-alan="hakem"]');
     await expect(k.getByText('(Turkish)')).toBeVisible();
-    await expect(k.locator('[lang="tr"]')).toHaveCount(1);
+    await expect(k.locator('h3')).toHaveAttribute('lang', 'tr');
+    await expect(k.locator('.meta')).not.toHaveAttribute('lang', /.*/);
     const y = page.locator('.gunluk-kart[data-alan="yz"]');
     await expect(y).toContainText('Sample AI post');
     await expect(y.locator('[lang="tr"]')).toHaveCount(0);

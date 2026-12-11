@@ -2,21 +2,33 @@
 import { Image } from 'astro:assets';
 import type { GunlukOge } from '../lib/gunluk';
 import { TEMA } from '../lib/yonler';
-import { t, type Dil } from '../lib/i18n';
-interface Props { oge: GunlukOge; dil: Dil; alanAdi: string; gizli?: boolean }
-const { oge, dil, alanAdi, gizli = false } = Astro.props;
+import { t, yol, type Dil } from '../lib/i18n';
+interface Props { oge: GunlukOge; dil: Dil; alanAdi: string; gizli?: boolean; tam?: boolean }
+const { oge, dil, alanAdi, gizli = false, tam = false } = Astro.props;
 const tarih = new Intl.DateTimeFormat(dil === 'tr' ? 'tr-TR' : 'en-GB', { day: 'numeric', month: 'short', year: 'numeric' }).format(oge.tarih);
+const fotolar = tam ? oge.fotolar : oge.fotolar.slice(0, 1);
 ---
-<article class="gunluk-kart" data-alan={oge.alan} hidden={gizli}>
-  {oge.foto ? (
-    <Image class="gorsel" src={oge.foto} alt={oge.alt ?? ''} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 320px" />
+<article class:list={['gunluk-kart', { tam }]} data-alan={oge.alan} hidden={gizli} id={tam ? oge.id : undefined}>
+  {fotolar.length > 0 ? (
+    <div class:list={['fotolar', { coklu: fotolar.length > 1 }]}>
+      {fotolar.map((f) => (
+        <Image class="gorsel" src={f.src} alt={f.alt} widths={[400, 800]} sizes="(max-width: 720px) 100vw, 320px" />
+      ))}
+    </div>
   ) : (
     <div class="gorsel yer-tutucu" aria-hidden="true">{TEMA[oge.alan].emoji}</div>
   )}
-  <div class="ic" lang={oge.ceviriYok ? 'tr' : undefined}>
+  <div class="ic">
     <div class="meta">{TEMA[oge.alan].emoji} {alanAdi} · <time datetime={oge.tarih.toISOString().slice(0, 10)}>{tarih}</time></div>
-    <h3>{oge.baslik}</h3>
-    <p>{oge.ozet}</p>
+    <h3 lang={oge.ceviriYok ? 'tr' : undefined}>{oge.baslik}</h3>
+    {tam ? (
+      <div class="govde" lang={oge.ceviriYok ? 'tr' : undefined} set:html={oge.html} />
+    ) : (
+      <p lang={oge.ceviriYok ? 'tr' : undefined}>{oge.ozet}</p>
+    )}
+    {oge.ceviriYok && <p class="ceviri">{t(dil, 'turkce')}</p>}
+    {!tam && (
+      <a class="devami" href={yol(dil, `/gunluk/#${oge.id}`)}>{t(dil, 'devami')}<span class="gizli">: {oge.baslik}</span> →</a>
+    )}
   </div>
-  {oge.ceviriYok && <div class="ic ceviri" style="padding-top:0">{t(dil, 'turkce')}</div>}
 </article>
