@@ -1,0 +1,20 @@
+taslak: true
+deneyim:
+  - baslik: "[doldurulacak]"
+    kurum: "[doldurulacak]"
+    tarih: "[doldurulacak]"
+egitim:
+  - baslik: "[doldurulacak]"
+    kurum: "[doldurulacak]"
+    tarih: "[doldurulacak]"
+gonulluluk:
+  - baslik: "[doldurulacak]"
+    kurum: "[doldurulacak]"
+    tarih: "[doldurulacak]"
+sertifikalar:
+  - ad: "[doldurulacak]"
+    kurum: "[doldurulacak]"
+    yil: "[doldurulacak]"
+diller:
+  - dil: "Türkçe"
+    seviye: "Ana dil"

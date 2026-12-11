@@ -1,0 +1,20 @@
+taslak: true
+deneyim:
+  - baslik: "[to be filled in]"
+    kurum: "[to be filled in]"
+    tarih: "[to be filled in]"
+egitim:
+  - baslik: "[to be filled in]"
+    kurum: "[to be filled in]"
+    tarih: "[to be filled in]"
+gonulluluk:
+  - baslik: "[to be filled in]"
+    kurum: "[to be filled in]"
+    tarih: "[to be filled in]"
+sertifikalar:
+  - ad: "[to be filled in]"
+    kurum: "[to be filled in]"
+    yil: "[to be filled in]"
+diller:
+  - dil: "Turkish"
+    seviye: "Native"
