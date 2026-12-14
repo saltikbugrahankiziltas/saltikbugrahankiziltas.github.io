@@ -16,7 +16,8 @@ export interface YonKaydi {
   iletisimBaslikHtml: string;
   kartRol: string;
   kartAlt: string;
-  emoji: string;
+  no: string;
+  murekkep: string;
   rol: string;
   taslak: boolean;
 }
@@ -44,7 +45,8 @@ export async function yonKayitlari(dil: Dil): Promise<Record<Yon, YonKaydi>> {
       iletisimBaslikHtml: vurgu(d.iletisimBaslik),
       kartRol: d.kartRol,
       kartAlt: d.kartAlt,
-      emoji: TEMA[y].emoji,
+      no: TEMA[y].no,
+      murekkep: TEMA[y].murekkep,
       rol: y === 'hepsi' ? t(dil, 'roller') : t(dil, ROL[y]),
       taslak: d.taslak,
     };

@@ -1,15 +1,14 @@
-// "Hangi Saltık?" yön seçici: sayfayı seçilen yöne büründürür.
-import { YONLER, yonuCoz, type Yon, type Tema } from '../lib/yonler';
+// Ana sayfadaki "oyuncu değişikliği": seçilen göreve göre formu yeniden doldurur.
+import { YONLER, yonuCoz, type Yon } from '../lib/yonler';
 import { hareketDurdu } from './hareket';
 
 interface YonVeri {
   girisBaslikHtml: string; girisAlt: string; hakkimdaBaslikHtml: string; hakkimdaHtml: string;
-  iletisimBaslikHtml: string; kartRol: string; kartAlt: string; emoji: string; rol: string;
-  taslak: boolean; alanAdi: string; tema: Tema; motifHtml: string;
+  iletisimBaslikHtml: string; kartRol: string; no: string; murekkep: string; rol: string;
+  taslak: boolean; alanAdi: string; hisMetin: string; sayfa: string;
   suSiralar: { alan: string; baslik: string } | null;
 }
 interface SayfaVeri {
-  dil: 'tr' | 'en';
   metin: { yalnizca: string; hepsiniGoster: string };
   yonler: Record<Yon, YonVeri>;
 }
@@ -61,24 +60,40 @@ function gunluguSuz(yon: Yon) {
   bilgi.append(d);
 }
 
-export function yonUygula(yon: Yon, { gecmis = true, cevir = true } = {}) {
+export function yonUygula(yon: Yon, { gecmis = true, tabela = true } = {}) {
   const v = veri.yonler[yon];
+  const onceki = veri.yonler[gecerli];
   gecerli = yon;
   kok.dataset.yon = yon;
-  (['bg1', 'bg2', 'bg3', 'acc', 's1', 's2', 's3'] as const).forEach((k) => kok.style.setProperty(`--${k}`, v.tema[k]));
+  kok.style.setProperty('--murekkep', v.murekkep);
 
-  const motif = $('motif');
-  if (motif) motif.innerHTML = v.motifHtml;
   const yaz = (id: string, html: string) => { const el = $(id); if (el) el.innerHTML = html; };
   const metin = (id: string, s: string) => { const el = $(id); if (el) el.textContent = s; };
+  if (tabela) {
+    metin('cikan', onceki.no);
+    metin('giren', v.no);
+    const t = $('tabela');
+    if (t && !hareketDurdu()) {
+      t.classList.remove('degisti');
+      void t.offsetWidth;
+      t.classList.add('degisti');
+    }
+  } else {
+    metin('giren', v.no);
+  }
+  metin('kart-no', v.no);
+  metin('kart-rol', v.kartRol);
   yaz('giris-baslik', v.girisBaslikHtml);
   metin('giris-alt', v.girisAlt);
+  metin('kart-his', v.hisMetin);
+  const bag = $<HTMLAnchorElement>('gorev-bag');
+  if (bag) {
+    bag.hidden = yon === 'hepsi';
+    bag.href = v.sayfa;
+  }
   yaz('hakkimda-baslik', v.hakkimdaBaslikHtml);
   yaz('hakkimda-govde', v.hakkimdaHtml);
   yaz('iletisim-baslik', v.iletisimBaslikHtml);
-  metin('kart-rol', v.kartRol);
-  metin('kart-alt', v.kartAlt);
-  metin('kart-emoji', v.emoji);
   const rozet = $('hakkimda-taslak');
   if (rozet) rozet.hidden = !v.taslak;
   rolleriBaslat(v.rol);
@@ -96,16 +111,6 @@ export function yonUygula(yon: Yon, { gecmis = true, cevir = true } = {}) {
   });
   gunluguSuz(yon);
 
-  if (cevir && !hareketDurdu()) {
-    const kart = $('yaka-karti');
-    if (kart) {
-      kart.classList.remove('don');
-      void kart.offsetWidth;
-      kart.classList.add('don');
-      window.setTimeout(() => kart.classList.remove('don'), 500);
-    }
-  }
-
   if (gecmis) {
     const url = new URL(location.href);
     if (yon === 'hepsi') url.searchParams.delete('yon');
@@ -118,7 +123,7 @@ function sonraki() {
   yonUygula(YONLER[(YONLER.indexOf(gecerli) + 1) % YONLER.length]);
 }
 
-// Alan kartları (a.alan) gerçek bağlantıdır: kendi sayfasına gider.
+// Sahadaki numaralar (a.alan) gerçek bağlantıdır: görevin kendi sayfasına gider.
 document.querySelectorAll<HTMLAnchorElement>('a.yon-dugme').forEach((a) =>
   a.addEventListener('click', (e) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
@@ -126,20 +131,54 @@ document.querySelectorAll<HTMLAnchorElement>('a.yon-dugme').forEach((a) =>
     yonUygula(yonuCoz(a.dataset.yon));
   }),
 );
-const kart = $('yaka-karti');
-if (kart) {
-  kart.setAttribute('role', 'button');
-  kart.tabIndex = 0;
-  kart.setAttribute('aria-label', kart.dataset.etiket ?? '');
+
+// Tabela: tıklayınca ya da Enter/boşlukla sıradaki göreve geçer.
+const tabela = $('tabela');
+if (tabela) {
+  tabela.setAttribute('role', 'button');
+  tabela.tabIndex = 0;
+  tabela.setAttribute('aria-label', tabela.dataset.etiket ?? '');
+  tabela.addEventListener('click', sonraki);
+  tabela.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ' ') {
+      e.preventDefault();
+      sonraki();
+    }
+  });
 }
-kart?.addEventListener('click', sonraki);
-kart?.addEventListener('keydown', (e) => {
-  if (e.key === 'Enter' || e.key === ' ') {
-    e.preventDefault();
-    sonraki();
-  }
-});
-$('baska-kimlik')?.addEventListener('click', sonraki);
 kok.addEventListener('hareket-degisti', () => rolleriBaslat(veri.yonler[gecerli].rol));
 
-yonUygula(yonuCoz(new URLSearchParams(location.search).get('yon')), { gecmis: false, cevir: false });
+// Düdük: ses tarayıcıda üretilir (dosya yok), yalnızca tıklayınca çalar.
+$('duduk')?.addEventListener('click', (e) => {
+  try {
+    const A = new (window.AudioContext || (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext)();
+    const t = A.currentTime;
+    const k = A.createGain();
+    k.gain.setValueAtTime(0, t);
+    k.gain.linearRampToValueAtTime(0.16, t + 0.03);
+    k.gain.setValueAtTime(0.16, t + 0.5);
+    k.gain.linearRampToValueAtTime(0, t + 0.62);
+    k.connect(A.destination);
+    const tr = A.createOscillator();
+    const tg = A.createGain();
+    tr.frequency.value = 38;
+    tg.gain.value = 90;
+    tr.connect(tg);
+    for (const f of [2650, 2790]) {
+      const o = A.createOscillator();
+      o.frequency.value = f;
+      tg.connect(o.frequency);
+      o.connect(k);
+      o.start(t);
+      o.stop(t + 0.65);
+    }
+    tr.start(t);
+    tr.stop(t + 0.65);
+  } catch { /* ses desteklenmiyorsa sessizce geç */ }
+  const d = e.currentTarget as HTMLElement;
+  d.classList.remove('caliyor');
+  void d.offsetWidth;
+  d.classList.add('caliyor');
+});
+
+yonUygula(yonuCoz(new URLSearchParams(location.search).get('yon')), { gecmis: false, tabela: false });

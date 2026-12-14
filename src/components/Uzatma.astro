@@ -1,0 +1,15 @@
+---
+// "90+": her sayfanın sonundaki iletişim bölümü.
+import Iletisim from './Iletisim.astro';
+import { t, type Dil } from '../lib/i18n';
+interface Props { dil: Dil; baslikHtml: string }
+const { dil, baslikHtml } = Astro.props;
+---
+<section class="uzatma" id="iletisim" aria-labelledby="iletisim-baslik">
+  <div class="sar">
+    <span class="dakika">90+</span> <span class="el" aria-hidden="true">{t(dil, 'sonDuduk')}</span>
+    <h2 id="iletisim-baslik" set:html={baslikHtml} />
+    <Iletisim dil={dil} />
+    <footer><span>© {new Date().getFullYear()} Saltık B. Kızıltaş</span><span>{t(dil, 'altNot')}</span></footer>
+  </div>
+</section>

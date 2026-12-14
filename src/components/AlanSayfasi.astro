@@ -1,8 +1,8 @@
 ---
 import Taban from '../layouts/Taban.astro';
-import Motif from './Motif.astro';
 import Alanlar from './Alanlar.astro';
 import GunlukKart from './GunlukKart.astro';
+import Uzatma from './Uzatma.astro';
 import TaslakRozeti from './TaslakRozeti.astro';
 import { TEMA, type Yon } from '../lib/yonler';
 import { yonKayitlari, gunlukOgeleri } from '../lib/veri';
@@ -13,26 +13,116 @@ const { dil, yon } = Astro.props;
 const kayitlar = await yonKayitlari(dil);
 const k = kayitlar[yon];
 const ogeler = gunlukFiltrele(await gunlukOgeleri(dil), yon);
+const buyuk = (s: string) => s.toLocaleUpperCase(dil);
+// Mihmandar tabelası: "Misafir=Durum|…"
+const pano = t(dil, 'pSatirlar').split('|').map((s) => s.split('=') as [string, string]);
+const harfler = (s: string, n: number) => [...buyuk(s).padEnd(n, ' ')];
+const cipler = k.kisaOzet.replace(/\.$/, '').split(/,\s*/);
+const digerGorevler = (['dugmeHakem', 'dugmeGenclik', 'dugmeMihmandar', 'dugmeYz'] as const).map((a) => t(dil, a));
+const ilkeler = (['aktif', 'yeniye-acik', 'insan'] as const).map((a) => t(dil, a));
+const tirnak = (l: string[]) => l.map((x) => `"${x}"`);
 ---
 <Taban dil={dil} yon={yon} baslik={`${k.alanAdi} · Saltık`} aciklama={k.kisaOzet} sayfaYolu={`/alanlar/${yon}/`}>
-  <section class="giris" aria-labelledby="alan-baslik" style="min-height:70vh">
-    <Motif tur={TEMA[yon].motif} />
-    <div class="gunes" aria-hidden="true"></div><div class="ufuk" aria-hidden="true"></div>
-    <div class="yansima" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
-    <div class="wrap">
-      <p class="yazan"><span aria-hidden="true">{TEMA[yon].emoji} </span>{k.alanAdi}</p>
-      <h1 id="alan-baslik" set:html={k.girisBaslikHtml} />
-      <p class="giris-alt">{k.girisAlt}</p>
+  <section class={`giris g-${yon}`} aria-labelledby="alan-baslik">
+    <div class="sar">
+      {yon === 'hakem' && (
+        <div class="form">
+          <div class="form-ust"><span>{t(dil, 'formAd')}</span><span class="yazan">{t(dil, 'gorev')}: {k.alanAdi}</span><span>{t(dil, 'formNo')}</span></div>
+          <div class="manset"><h1 id="alan-baslik" set:html={k.girisBaslikHtml} /></div>
+          <dl class="alanlar-form uc">
+            <div><dt>{t(dil, 'alanHakem')}</dt><dd>Saltık B. Kızıltaş</dd></div>
+            <div><dt>{t(dil, 'hKarar')}</dt><dd>{t(dil, 'hKararDeger')}</dd></div>
+            <div><dt>{t(dil, 'hKartlar')}</dt><dd class="kartlar"><i class="sari" aria-hidden="true"></i><i class="kirmizi" aria-hidden="true"></i>{t(dil, 'hKartlarDeger')}</dd></div>
+          </dl>
+        </div>
+        <p class="el giris-alt">{k.girisAlt}</p>
+      )}
+
+      {yon === 'genclik' && (
+        <svg class="yildizlar" viewBox="0 0 200 200" aria-hidden="true">
+          {Array.from({ length: 12 }, (_, i) => {
+            const a = (i * Math.PI) / 6;
+            const cx = 100 + 78 * Math.sin(a);
+            const cy = 100 - 78 * Math.cos(a);
+            const d = Array.from({ length: 10 }, (_, n) => {
+              const r = n % 2 ? 5 : 12;
+              const q = (n * Math.PI) / 5;
+              return `${n ? 'L' : 'M'}${(cx + r * Math.sin(q)).toFixed(1)} ${(cy - r * Math.cos(q)).toFixed(1)}`;
+            }).join('');
+            return <path d={`${d}Z`} />;
+          })}
+        </svg>
+        <p class="yazan">{k.alanAdi}</p>
+        <h1 id="alan-baslik" set:html={k.girisBaslikHtml} />
+        <div class="bilet">
+          <div class="ana">
+            <div class="bas"><span>{t(dil, 'gBilet')}</span><span>ERASMUS+ / ESC</span></div>
+            <div class="rota" aria-hidden="true"><span>TR</span><svg viewBox="0 0 200 26" preserveAspectRatio="none"><path d="M2 13h170" stroke="#1546b0" stroke-width="2.5" stroke-dasharray="7 7" fill="none"/><path d="M172 4l22 9-22 9z" fill="#1546b0"/></svg><span>EU</span></div>
+            <dl class="satir">
+              <div><dt>{t(dil, 'gYolcu')}</dt><dd>Saltık B. Kızıltaş</dd></div>
+              <div><dt>{t(dil, 'gorev')}</dt><dd>{t(dil, 'gGorevDeger')}</dd></div>
+              <div><dt>{t(dil, 'gKoltuk')}</dt><dd>{t(dil, 'gKoltukDeger')}</dd></div>
+            </dl>
+          </div>
+          <dl class="kocan"><div><dt>{t(dil, 'gKapi')}</dt><dd>{t(dil, 'gKapiDeger')}</dd></div><div class="barkod" aria-hidden="true"></div></dl>
+        </div>
+        <span class="damga a" aria-hidden="true">{t(dil, 'gDamga1').split('|').map((s) => <>{s}<br /></>)}</span>
+        <span class="damga b" aria-hidden="true">{t(dil, 'gDamga2').split('|').map((s) => <>{s}<br /></>)}</span>
+        <p class="giris-alt">{k.girisAlt}</p>
+      )}
+
+      {yon === 'muhendis' && (
+        <p class="yazan">{k.alanAdi}</p>
+        <h1 id="alan-baslik"><span aria-hidden="true">&gt; </span><span set:html={k.girisBaslikHtml} /><i class="imlec" aria-hidden="true"></i></h1>
+        <div class="pencere">
+          <div class="cubuk" aria-hidden="true"><i></i><i></i><i></i><span class="acik">saltik.ts</span><span>gunluk.md</span><span>cv.yaml</span></div>
+          <pre tabindex="0" aria-label="saltik.ts"><span class="s"><span class="k">const</span> <span class="a">saltik</span> = {'{'}</span><span class="s">  meslek: <span class="d">"{t(dil, 'mMeslek')}"</span>,</span><span class="s">  digerGorevler: [<span class="d">{tirnak(digerGorevler).join(', ')}</span>],</span><span class="s">  ilke: [<span class="d">{tirnak(ilkeler).join(', ')}</span>],</span><span class="s">{'};'}</span><span class="s"><span class="k">export default</span> <span class="a">saltik</span>;</span></pre>
+        </div>
+        <p class="terminal giris-alt"><span aria-hidden="true">$ whoami<br /></span><b>saltik — {k.girisAlt}</b></p>
+      )}
+
+      {yon === 'mihmandar' && (
+        <p class="yon-levha yazan"><svg viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="5" fill="#111"/><path d="M9 9l16 16M25 13v12H13" stroke="#ffcd00" stroke-width="3.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>{t(dil, 'pYon')}<span class="gizli"> · {k.alanAdi}</span></p>
+        <h1 id="alan-baslik" set:html={k.girisBaslikHtml} />
+        <div class="duzen">
+          <div class="pano">
+            <div class="bs" aria-hidden="true"><span>{t(dil, 'pMisafir')}</span><span>{t(dil, 'pDurum')}</span></div>
+            {pano.map(([misafir, durum]) => (
+              <div class="sr">
+                <span class="gizli">{misafir}: {durum}</span>
+                <div class="flap" aria-hidden="true">{harfler(misafir, 15).map((c) => <b>{c === ' ' ? ' ' : c}</b>)}</div>
+                <div class="flap ok" aria-hidden="true">{harfler(durum, 12).map((c) => <b>{c === ' ' ? ' ' : c}</b>)}</div>
+              </div>
+            ))}
+          </div>
+          <div class="levha" aria-hidden="true"><small>{t(dil, 'pHosGeldiniz')}</small><strong>{t(dil, 'pLevha')}</strong><small>{t(dil, 'pMihmandariniz')}</small></div>
+        </div>
+        <p class="giris-alt">{k.girisAlt}</p>
+      )}
+
+      {yon === 'yz' && (
+        <svg class="dugum" viewBox="0 0 300 220" aria-hidden="true"><g stroke="currentColor" stroke-width="1.5" fill="none"><path d="M40 40L150 20 260 70 210 170 90 190 40 40M150 20L90 190M150 20L210 170M40 40L210 170M260 70L90 190"/></g><g fill="currentColor"><circle cx="40" cy="40" r="7"/><circle cx="150" cy="20" r="9"/><circle cx="260" cy="70" r="6"/><circle cx="210" cy="170" r="9"/><circle cx="90" cy="190" r="7"/></g></svg>
+        <p class="yazan">{k.alanAdi}</p>
+        <h1 id="alan-baslik" set:html={k.girisBaslikHtml} />
+        <div class="sohbet">
+          <p class="balon ben">{t(dil, 'yBen')}</p>
+          <p class="balon o giris-alt">{k.girisAlt}</p>
+          <p class="balon o nokta" aria-hidden="true"><i></i><i></i><i></i></p>
+          <a class="istem" href="#iletisim"><span>{t(dil, 'yIstem')}</span><b aria-hidden="true">↑</b></a>
+        </div>
+        <ul class="cipler">{cipler.map((c) => <li>{c.toLocaleLowerCase(dil)}</li>)}</ul>
+      )}
     </div>
   </section>
-  <section class="bolum">
-    <div class="wrap">
-      <h2><span set:html={k.hakkimdaBaslikHtml} /><TaslakRozeti dil={dil} goster={k.taslak} /></h2>
+
+  <section class="bolum" aria-labelledby="alan-hakkinda">
+    <div class="sar dar">
+      <h2 id="alan-hakkinda"><span set:html={k.hakkimdaBaslikHtml} /> <TaslakRozeti dil={dil} goster={k.taslak} /></h2>
       <div class="hakkimda-govde" set:html={k.hakkimdaHtml} />
     </div>
   </section>
   <section class="bolum" aria-labelledby="alan-gunluk">
-    <div class="wrap">
+    <div class="sar">
       <h2 id="alan-gunluk">{t(dil, 'buAlandaPaylasim')}</h2>
       {ogeler.length === 0 ? (
         <p class="gunluk-bos" id="gunluk-bos">{t(dil, 'ilkPaylasimYakinda')}</p>
@@ -42,9 +132,10 @@ const ogeler = gunlukFiltrele(await gunlukOgeleri(dil), yon);
     </div>
   </section>
   <section class="bolum" aria-labelledby="diger-alanlar">
-    <div class="wrap">
+    <div class="sar">
       <h2 id="diger-alanlar">{t(dil, 'digerAlanlar')}</h2>
       <Alanlar dil={dil} kayitlar={kayitlar} haric={yon} />
     </div>
   </section>
+  <Uzatma dil={dil} baslikHtml={k.iletisimBaslikHtml} />
 </Taban>

@@ -1,6 +1,7 @@
 ---
 import Taban from '../layouts/Taban.astro';
 import GunlukKart from './GunlukKart.astro';
+import Uzatma from './Uzatma.astro';
 import { YONLER, TEMA } from '../lib/yonler';
 import { yonKayitlari, gunlukOgeleri } from '../lib/veri';
 import { t, yol, type Dil } from '../lib/i18n';
@@ -11,12 +12,13 @@ const ogeler = await gunlukOgeleri(dil);
 ---
 <Taban dil={dil} baslik={`${t(dil, 'gunluk')} · Saltık`} sayfaYolu="/gunluk/">
   <section class="sayfa-bas">
-    <div class="wrap">
+    <div class="sar">
+      <div class="form-ust tek"><span>{t(dil, 'formAd')}</span><span>{t(dil, 'olaylar')}</span><span>{t(dil, 'formNo')}</span></div>
       <h1>{t(dil, 'gunluk')}</h1>
       <nav class="filtre" aria-label={t(dil, 'filtre')}>
         {YONLER.map((y) => (
           <a class="yon-dugme" data-alan={y} href={y === 'hepsi' ? yol(dil, '/gunluk/') : yol(dil, `/gunluk/?alan=${y}`)}>
-            <span aria-hidden="true">{TEMA[y].emoji} </span>{y === 'hepsi' ? t(dil, 'hepsi') : kayitlar[y].alanAdi}
+            <b aria-hidden="true">{TEMA[y].no}</b>{y === 'hepsi' ? t(dil, 'hepsi') : kayitlar[y].alanAdi}
           </a>
         ))}
       </nav>
@@ -26,6 +28,7 @@ const ogeler = await gunlukOgeleri(dil);
       </div>
     </div>
   </section>
+  <Uzatma dil={dil} baslikHtml={kayitlar.hepsi.iletisimBaslikHtml} />
   <script>
     import { yonuCoz } from '../lib/yonler';
     const alan = yonuCoz(new URLSearchParams(location.search).get('alan'));

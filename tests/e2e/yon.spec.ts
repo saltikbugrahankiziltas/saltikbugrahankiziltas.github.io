@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test';
 
-const acc = (page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--acc').trim());
+const acc = (page) => page.evaluate(() => getComputedStyle(document.documentElement).getPropertyValue('--murekkep').trim());
 
 test('hakem seçilince site değişir', async ({ page }) => {
   await page.goto('/');
@@ -11,7 +11,10 @@ test('hakem seçilince site değişir', async ({ page }) => {
   await expect(page.locator('#giris-baslik')).toContainText('düdük');
   await expect(page.locator('a.yon-dugme[data-yon="hakem"]')).toHaveAttribute('aria-current', 'true');
   await expect(page.locator('a.yon-dugme[data-yon="hepsi"]')).not.toHaveAttribute('aria-current', 'true');
-  expect(await acc(page)).toBe('#ffd400');
+  expect(await acc(page)).toBe('#14633c');
+  await expect(page.locator('#giren')).toHaveText('1');
+  await expect(page.locator('#cikan')).toHaveText('∞');
+  await expect(page.locator('#gorev-bag')).toHaveAttribute('href', '/alanlar/hakem/');
 });
 
 test('alan kartı kendi sayfasına gider', async ({ page }) => {
@@ -24,7 +27,7 @@ test('alan kartı kendi sayfasına gider', async ({ page }) => {
 test('adres parametresiyle açılış', async ({ page }) => {
   await page.goto('/?yon=YZ');
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'yz');
-  await expect(page.locator('#motif circle').first()).toBeAttached();
+  await expect(page.locator('#giren')).toHaveText('5');
 });
 
 test('geçersiz parametre hepsi', async ({ page }) => {
@@ -39,18 +42,18 @@ test('hepsi parametreyi siler', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'hepsi');
 });
 
-test('klavyeyle yaka kartı', async ({ page }) => {
+test('klavyeyle oyuncu değişikliği tabelası', async ({ page }) => {
   await page.goto('/');
-  await page.locator('#yaka-karti').focus();
+  await page.locator('#tabela').focus();
   await page.keyboard.press('Enter');
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'hakem');
   await page.keyboard.press(' ');
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'genclik');
 });
 
-test('başka kimlik düğmesi döngüsel', async ({ page }) => {
+test('tabela döngüsel', async ({ page }) => {
   await page.goto('/?yon=yz');
-  await page.locator('#baska-kimlik').click();
+  await page.locator('#tabela').click();
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'hepsi');
 });
 

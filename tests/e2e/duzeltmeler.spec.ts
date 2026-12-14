@@ -11,17 +11,18 @@ test.describe('JavaScript kapalı', () => {
   test('çalışmayan düğme görünmez, animasyon durur', async ({ page }) => {
     await page.goto('/');
     await expect(page.locator('#hareket-dugme')).toBeHidden();
-    await expect(page.locator('#baska-kimlik')).toBeHidden();
-    await expect(page.locator('#yaka-karti')).not.toHaveAttribute('tabindex', /.*/);
-    await expect(page.locator('#yaka-karti')).not.toHaveAttribute('role', /.*/);
-    const anim = await page.locator('#yaka-karti').evaluate((e) => getComputedStyle(e).animationName);
+    await expect(page.locator('#saat')).toBeHidden();
+    await expect(page.locator('#tabela')).not.toHaveAttribute('tabindex', /.*/);
+    await expect(page.locator('#tabela')).not.toHaveAttribute('role', /.*/);
+    await expect(page.locator('#duduk')).toHaveAttribute('href', '#alanlar');
+    const anim = await page.locator('.imlec').first().evaluate((e) => getComputedStyle(e).animationName);
     expect(anim).toBe('none');
   });
 });
 
-test('JavaScript açıkken yaka kartı düğme olarak çalışır', async ({ page }) => {
+test('JavaScript açıkken tabela düğme olarak çalışır', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#yaka-karti')).toHaveAttribute('role', 'button');
+  await expect(page.locator('#tabela')).toHaveAttribute('role', 'button');
   await expect(page.locator('#hareket-dugme')).toBeVisible();
 });
 

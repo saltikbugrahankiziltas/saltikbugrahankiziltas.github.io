@@ -17,7 +17,7 @@ for (const yon of YONLER) {
   });
 }
 
-for (const yol of ['/alanlar/hakem/', '/alanlar/yz/', '/gunluk/', '/cv/', '/en/', '/en/cv/', '/en/alanlar/genclik/']) {
+for (const yol of ['/alanlar/hakem/', '/alanlar/genclik/', '/alanlar/muhendis/', '/alanlar/mihmandar/', '/alanlar/yz/', '/en/alanlar/mihmandar/', '/gunluk/', '/cv/', '/en/', '/en/cv/', '/en/alanlar/genclik/']) {
   test(`axe: ${yol}`, async ({ page }) => {
     await page.goto(yol);
     expect(await tara(page)).toEqual([]);

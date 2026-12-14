@@ -1,27 +1,27 @@
 export type Yon = 'hepsi' | 'hakem' | 'genclik' | 'muhendis' | 'mihmandar' | 'yz';
-export type Motif = 'yok' | 'saha' | 'yildiz' | 'kod' | 'pist' | 'dugum';
 
+/** Her görevin kendi "dünyası": görev sayfasının zemini, metni ve vurgusu;
+ *  `murekkep` ise ana sayfadaki krem kâğıt üzerinde o görevin mürekkep rengi. */
 export interface Tema {
-  bg1: string;
-  bg2: string;
-  bg3: string;
-  acc: string;
-  s1: string;
-  s2: string;
-  s3: string;
-  motif: Motif;
-  emoji: string;
+  zemin: string;
+  metin: string;
+  vurgu: string;
+  murekkep: string;
+  /** Forma numarası (kadrodaki sıra). */
+  no: string;
 }
 
 export const YONLER: readonly Yon[] = ['hepsi', 'hakem', 'genclik', 'muhendis', 'mihmandar', 'yz'];
 
+export const KAGIT = '#f3ecdc';
+
 export const TEMA: Record<Yon, Tema> = {
-  hepsi: { bg1: '#0e1a2e', bg2: '#1D3F6B', bg3: '#3a4f7a', acc: '#ffb867', s1: '#ffe0ad', s2: '#ffb867', s3: '#e8794a', motif: 'yok', emoji: '🌇' },
-  hakem: { bg1: '#0b1a12', bg2: '#14382a', bg3: '#1f4d39', acc: '#ffd400', s1: '#fff3a6', s2: '#ffd400', s3: '#e0a800', motif: 'saha', emoji: '⚽' },
-  genclik: { bg1: '#071a4a', bg2: '#0b3088', bg3: '#1546b0', acc: '#ffcc00', s1: '#fff2a8', s2: '#ffcc00', s3: '#f0a500', motif: 'yildiz', emoji: '🌍' },
-  muhendis: { bg1: '#0b0f14', bg2: '#121b25', bg3: '#1b2734', acc: '#5cf2a0', s1: '#d6ffe9', s2: '#5cf2a0', s3: '#1f9e63', motif: 'kod', emoji: '💻' },
-  mihmandar: { bg1: '#101a30', bg2: '#22365e', bg3: '#2f4a7c', acc: '#ffb867', s1: '#ffe9c7', s2: '#ffb867', s3: '#d9894a', motif: 'pist', emoji: '🤝' },
-  yz: { bg1: '#140b2e', bg2: '#2a1460', bg3: '#3b1f80', acc: '#7df9ff', s1: '#e6fdff', s2: '#7df9ff', s3: '#6a4cff', motif: 'dugum', emoji: '✨' },
+  hepsi: { zemin: KAGIT, metin: '#14233b', vurgu: '#1D3F6B', murekkep: '#1D3F6B', no: '∞' },
+  hakem: { zemin: KAGIT, metin: '#14233b', vurgu: '#14633c', murekkep: '#14633c', no: '1' },
+  genclik: { zemin: '#0b2a8a', metin: '#ffffff', vurgu: '#ffcc00', murekkep: '#1546b0', no: '2' },
+  muhendis: { zemin: '#0b0f14', metin: '#d6e2f0', vurgu: '#5cf2a0', murekkep: '#2b2f36', no: '3' },
+  mihmandar: { zemin: '#15181d', metin: '#ffffff', vurgu: '#ffcd00', murekkep: '#a34812', no: '4' },
+  yz: { zemin: '#f6f2ff', metin: '#1e1638', vurgu: '#5b34c9', murekkep: '#5b34c9', no: '5' },
 };
 
 export function yonuCoz(deger: string | null | undefined): Yon {
@@ -45,5 +45,5 @@ export function kontrast(on: string, arka: string): number {
 
 export function temaCss(yon: Yon): string {
   const t = TEMA[yon];
-  return (['bg1', 'bg2', 'bg3', 'acc', 's1', 's2', 's3'] as const).map((k) => `--${k}:${t[k]}`).join(';');
+  return (['zemin', 'metin', 'vurgu', 'murekkep'] as const).map((k) => `--${k}:${t[k]}`).join(';');
 }

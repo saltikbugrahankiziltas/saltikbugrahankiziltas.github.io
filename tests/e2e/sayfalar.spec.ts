@@ -5,7 +5,7 @@ test('alan sayfası kendi temasıyla açılır', async ({ page }) => {
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'genclik');
   await expect(page.locator('.yazan')).toContainText('Erasmus+');
   await expect(page.getByRole('heading', { level: 1 })).toContainText('sınır');
-  await expect(page.locator('#motif text').first()).toBeAttached();
+  await expect(page.locator('.bilet')).toBeVisible();
   await expect(page.locator('#gunluk-bos')).toBeVisible();
   await expect(page.locator('a.alan')).toHaveCount(4);
 });

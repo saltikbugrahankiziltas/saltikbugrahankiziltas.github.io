@@ -16,10 +16,10 @@ const fotolar = tam ? oge.fotolar : oge.fotolar.slice(0, 1);
       ))}
     </div>
   ) : (
-    <div class="gorsel yer-tutucu" aria-hidden="true">{TEMA[oge.alan].emoji}</div>
+    <div class="gorsel yer-tutucu" aria-hidden="true">{TEMA[oge.alan].no}</div>
   )}
   <div class="ic">
-    <div class="meta">{TEMA[oge.alan].emoji} {alanAdi} · <time datetime={oge.tarih.toISOString().slice(0, 10)}>{tarih}</time></div>
+    <div class="meta"><b aria-hidden="true">{TEMA[oge.alan].no}</b> {alanAdi} · <time datetime={oge.tarih.toISOString().slice(0, 10)}>{tarih}</time></div>
     <h3 lang={oge.ceviriYok ? 'tr' : undefined}>{oge.baslik}</h3>
     {tam ? (
       <div class="govde" lang={oge.ceviriYok ? 'tr' : undefined} set:html={oge.html} />

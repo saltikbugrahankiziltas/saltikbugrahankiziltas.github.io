@@ -2,10 +2,13 @@
 import { getEntry } from 'astro:content';
 import Taban from '../layouts/Taban.astro';
 import TaslakRozeti from './TaslakRozeti.astro';
+import Uzatma from './Uzatma.astro';
+import { yonKayitlari } from '../lib/veri';
 import { t, type Dil } from '../lib/i18n';
 interface Props { dil: Dil }
 const { dil } = Astro.props;
 const cv = (await getEntry('cv', dil))!.data;
+const hepsi = (await yonKayitlari(dil)).hepsi;
 const kalemler = [
   { b: t(dil, 'deneyim'), l: cv.deneyim },
   { b: t(dil, 'egitim'), l: cv.egitim },
@@ -14,8 +17,9 @@ const kalemler = [
 ---
 <Taban dil={dil} baslik={`${t(dil, 'cv')} · Saltık`} sayfaYolu="/cv/">
   <section class="sayfa-bas">
-    <div class="wrap">
-      <h1>{t(dil, 'cv')}<TaslakRozeti dil={dil} goster={cv.taslak} /></h1>
+    <div class="sar dar">
+      <div class="form-ust tek"><span>{t(dil, 'formAd')}</span><span>{t(dil, 'cvBag')}</span><span>{t(dil, 'formNo')}</span></div>
+      <h1>{t(dil, 'cv')} <TaslakRozeti dil={dil} goster={cv.taslak} /></h1>
       {kalemler.map(({ b, l }) => (
         <>
           <h2>{b}</h2>
@@ -32,4 +36,5 @@ const kalemler = [
       <ul class="cv-liste">{cv.diller.map((d) => <li><strong>{d.dil}</strong> · <span class="kurum">{d.seviye}</span></li>)}</ul>
     </div>
   </section>
+  <Uzatma dil={dil} baslikHtml={hepsi.iletisimBaslikHtml} />
 </Taban>

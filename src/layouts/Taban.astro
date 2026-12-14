@@ -1,4 +1,20 @@
 ---
+import '@fontsource/big-shoulders-display/900';
+import '@fontsource/ibm-plex-mono/400';
+import '@fontsource/ibm-plex-mono/500';
+import '@fontsource/ibm-plex-mono/600';
+import '@fontsource/ibm-plex-sans/400';
+import '@fontsource/ibm-plex-sans/500';
+import '@fontsource/ibm-plex-sans/600';
+import '@fontsource/caveat/700';
+import '@fontsource/bricolage-grotesque/500';
+import '@fontsource/bricolage-grotesque/800';
+import '@fontsource/jetbrains-mono/400';
+import '@fontsource/jetbrains-mono/700';
+import '@fontsource/barlow-condensed/500';
+import '@fontsource/barlow-condensed/700';
+import '@fontsource/instrument-serif/400';
+import '@fontsource/instrument-serif/400-italic';
 import '../styles/site.css';
 import { temaCss, type Yon } from '../lib/yonler';
 import { t, yol, type Dil } from '../lib/i18n';
@@ -38,29 +54,34 @@ const ogGorsel = new URL('/og.png', site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0e1a2e" />
+    <meta name="theme-color" content="#0d1626" />
     <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('hareket')==='durdu')document.documentElement.dataset.hareket='durdu'}catch(e){}</script>
     <slot name="head" />
   </head>
-  <body>
+  <body class={yon === 'hepsi' ? 'form' : `dunya d-${yon}`}>
     <a class="atla" href="#icerik">{dil === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
-    <header class="ust wrap">
-      <nav aria-label={t(dil, 'anaMenu')}>
-        <a class="marka" href={yol(dil, '/')}><i class="dot" aria-hidden="true"></i>Saltık</a>
+    <header class="skor">
+      <nav class="sar" aria-label={t(dil, 'anaMenu')}>
+        <a class="marka" href={yol(dil, '/')}>SALTIK</a>
         <ul>
-          <li class="genis"><a href={yol(dil, '/#alanlar')}>{t(dil, 'alanlar')}</a></li>
-          <li class="genis"><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
-          <li class="genis"><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
-          <li class="js-gerek"><button type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button></li>
-          <li><a href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a></li>
+          <li><a href={yol(dil, '/#alanlar')}>{t(dil, 'kadro')}</a></li>
+          <li><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
+          <li><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
         </ul>
+        <div class="saat js-gerek" id="saat" aria-hidden="true" data-d0={t(dil, 'devreBaslama')} data-d1={t(dil, 'devre1')} data-d2={t(dil, 'devre2')} data-d3={t(dil, 'devreUzatma')}>
+          <span class="devre" id="devre">{t(dil, 'devreBaslama')}</span><span class="dk" id="dk">00:00</span>
+        </div>
+        <button class="js-gerek" type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button>
+        <a class="dil" href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a>
       </nav>
     </header>
+    <div class="tac js-gerek" aria-hidden="true"><i></i><b></b></div>
     <main id="icerik">
       <slot />
     </main>
     <script>
       import '../scripts/hareket.ts';
+      import '../scripts/saat.ts';
     </script>
   </body>
 </html>

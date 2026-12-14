@@ -3,8 +3,9 @@ import { test, expect } from '@playwright/test';
 test('bölümler ve hepsi metinleri', async ({ page }) => {
   await page.goto('/');
   await expect(page.locator('html')).toHaveAttribute('data-yon', 'hepsi');
+  await expect(page.getByRole('heading', { level: 1 })).toContainText('Tek maç');
   await expect(page.locator('#giris-baslik')).toContainText('Saltık');
-  for (const n of ['[01]', '[02]', '[03]', '[04]']) await expect(page.getByText(n, { exact: true })).toBeVisible();
+  for (const n of ["1'", "30'", "60'", "75'", '90+']) await expect(page.getByText(n, { exact: true })).toBeVisible();
   await expect(page.locator('a.alan')).toHaveCount(5);
   await expect(page.locator('a.yon-dugme')).toHaveCount(6);
 });

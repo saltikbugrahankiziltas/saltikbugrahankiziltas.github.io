@@ -1,5 +1,5 @@
 import { test, expect } from 'vitest';
-import { yonuCoz, TEMA, YONLER, kontrast, temaCss } from '../../src/lib/yonler';
+import { yonuCoz, TEMA, YONLER, KAGIT, kontrast, temaCss } from '../../src/lib/yonler';
 
 test('yonuCoz', () => {
   expect(yonuCoz('hakem')).toBe('hakem');
@@ -14,8 +14,13 @@ test('yön sırası', () => {
   expect(YONLER).toEqual(['hepsi', 'hakem', 'genclik', 'muhendis', 'mihmandar', 'yz']);
 });
 
-test('hepsi taban renkleri', () => {
-  expect(TEMA.hepsi).toMatchObject({ bg1: '#0e1a2e', bg2: '#1D3F6B', acc: '#ffb867' });
+test('ana sayfa kâğıdı ve marka mürekkebi', () => {
+  expect(KAGIT).toBe('#f3ecdc');
+  expect(TEMA.hepsi).toMatchObject({ zemin: KAGIT, murekkep: '#1D3F6B', no: '∞' });
+});
+
+test('forma numaraları 1–5', () => {
+  expect(YONLER.slice(1).map((y) => TEMA[y].no)).toEqual(['1', '2', '3', '4', '5']);
 });
 
 test('kontrast hesabı', () => {
@@ -24,15 +29,16 @@ test('kontrast hesabı', () => {
 });
 
 test('temaCss değişkenleri', () => {
-  expect(temaCss('hakem')).toContain('--acc:#ffd400');
-  expect(temaCss('hepsi')).toContain('--bg1:#0e1a2e');
+  expect(temaCss('hakem')).toContain('--murekkep:#14633c');
+  expect(temaCss('genclik')).toContain('--zemin:#0b2a8a');
 });
 
-test.each(YONLER)('%s yönünde kontrast AA', (y) => {
+test.each(YONLER)('%s görevinde kontrast AA', (y) => {
   const t = TEMA[y];
-  for (const arka of [t.bg1, t.bg2, t.bg3]) {
-    expect(kontrast('#f5f1ea', arka)).toBeGreaterThanOrEqual(4.5);
-    expect(kontrast(t.acc, arka)).toBeGreaterThanOrEqual(3);
-  }
-  expect(kontrast('#0e1a2e', t.acc)).toBeGreaterThanOrEqual(4.5);
+  // Görev sayfası: metin ve vurgu kendi zemininde okunur.
+  expect(kontrast(t.metin, t.zemin)).toBeGreaterThanOrEqual(4.5);
+  expect(kontrast(t.vurgu, t.zemin)).toBeGreaterThanOrEqual(4.5);
+  // Ana sayfa: görevin mürekkebi krem kâğıtta okunur; üstüne beyaz yazı yazılabilir.
+  expect(kontrast(t.murekkep, KAGIT)).toBeGreaterThanOrEqual(4.5);
+  expect(kontrast('#ffffff', t.murekkep)).toBeGreaterThanOrEqual(4.5);
 });

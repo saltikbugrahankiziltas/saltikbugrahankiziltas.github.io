@@ -2,20 +2,18 @@
 import { YONLER, TEMA, type Yon } from '../lib/yonler';
 import type { YonKaydi } from '../lib/veri';
 import { t, yol, type Dil } from '../lib/i18n';
-interface Props { dil: Dil; kayitlar: Record<Yon, YonKaydi>; secili?: Yon; haric?: Yon }
-const { dil, kayitlar, secili = 'hepsi', haric } = Astro.props;
+interface Props { dil: Dil; kayitlar: Record<Yon, YonKaydi>; haric?: Yon }
+const { dil, kayitlar, haric } = Astro.props;
 const alanlar = YONLER.filter((y) => y !== 'hepsi' && y !== haric);
 ---
 <div class="alanlar">
   {alanlar.map((y) => {
     const k = kayitlar[y];
     return (
-      <a class="alan" data-yon={y} href={yol(dil, `/alanlar/${y}/`)} aria-current={y === secili ? 'true' : undefined}>
-        <div>
-          <div class="ikon" aria-hidden="true">{TEMA[y].emoji}</div>
-          <h3>{k.alanAdi}</h3>
-          <p>{k.kisaOzet}</p>
-        </div>
+      <a class="alan" data-yon={y} href={yol(dil, `/alanlar/${y}/`)}>
+        <b class="no" aria-hidden="true">{TEMA[y].no}</b>
+        <h3>{k.alanAdi}</h3>
+        <p>{k.kisaOzet}</p>
         {k.his && <small>{t(dil, k.his)} →</small>}
       </a>
     );
