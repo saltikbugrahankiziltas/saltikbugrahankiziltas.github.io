@@ -21,7 +21,7 @@ a { color: inherit; }
 em { font-style: normal; color: var(--v); }
 .el { font: 700 24px/1.15 var(--f-el); color: var(--v); display: inline-block; transform: rotate(-3deg); }
 .etiket, dt { font: 600 12px/1.2 var(--f-daktilo); letter-spacing: .12em; text-transform: uppercase; color: var(--soluk); margin: 0 0 10px; }
-.taslak-rozeti { display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1 var(--f-daktilo); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; color: var(--metin); }
+.taslak-rozeti { white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; font: 600 12.5px/1 var(--f-daktilo); letter-spacing: .08em; text-transform: uppercase; vertical-align: middle; color: var(--metin); }
 .taslak-rozeti::before { content: ""; width: 15px; height: 21px; background: var(--sari); border: 1.5px solid var(--lacivert); border-radius: 2px; transform: rotate(8deg); }
 .imlec { display: inline-block; width: .55em; height: 1em; background: var(--v); vertical-align: -.14em; margin-left: 2px; animation: yan 1s steps(1) infinite; }
 @keyframes yan { 50% { opacity: 0; } }
@@ -75,17 +75,16 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 .hakkimda-govde p { margin: 0 0 1em; }
 
 /* günlük kartları */
-.gunluk-liste { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.gunluk-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr)); gap: 16px; }
 .gunluk-liste:has(.tam) { grid-template-columns: 1fr; max-width: 720px; }
-.gunluk-kart { border: 2px solid var(--metin); display: flex; flex-direction: column; min-width: 0; }
-.gunluk-kart .gorsel { height: 160px; width: 100%; object-fit: cover; display: block; border-bottom: 2px solid var(--metin); }
+.gunluk-kart { border: 1px solid var(--cizgi); border-radius: 12px; overflow: hidden; display: flex; flex-direction: column; min-width: 0; }
+.gunluk-kart .gorsel { height: 160px; width: 100%; object-fit: cover; display: block; border-bottom: 1px solid var(--cizgi); }
 .gunluk-kart.tam .gorsel { height: 260px; }
-.gunluk-kart .fotolar.coklu { display: grid; grid-template-columns: repeat(2, 1fr); }
-.gunluk-kart .fotolar.coklu .gorsel:nth-child(odd) { border-right: 2px solid var(--metin); }
-.gunluk-kart .yer-tutucu { display: grid; place-items: center; font: 900 90px/1 var(--f-baslik); color: var(--v); background: repeating-linear-gradient(135deg, transparent 0 10px, var(--cizgi) 10px 11px); }
+.gunluk-kart .fotolar.coklu { display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; }
+.gunluk-kart .yer-tutucu { display: grid; place-items: center; font: 600 64px/1 var(--f-govde); color: var(--v); background: color-mix(in srgb, var(--metin) 6%, transparent); }
 .gunluk-kart .ic { padding: 14px 16px 16px; }
 .gunluk-kart .meta { font: 500 12.5px/1.3 var(--f-daktilo); letter-spacing: .04em; color: var(--soluk); }
-.gunluk-kart .meta b { font: 900 15px/1 var(--f-baslik); color: var(--v); margin-right: 2px; }
+.gunluk-kart .meta b { font-weight: 600; color: var(--v); margin-right: 2px; }
 .gunluk-kart h3 { font: 600 19px/1.3 var(--f-govde); margin: 6px 0 4px; }
 .gunluk-kart p { margin: 0; }
 .gunluk-kart .govde p { margin: .6em 0 0; }
@@ -136,7 +135,10 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 .dunya .giris .sar { position: relative; z-index: 0; }
 .dunya .yazan { font: 600 12.5px/1.2 var(--f-daktilo); letter-spacing: .14em; text-transform: uppercase; margin: 0 0 16px; }
 .dunya .giris-alt { font-size: 19px; max-width: 32em; margin: 28px 0 0; }
+.dunya h2 { letter-spacing: normal; }
 .dunya .bolum h2 { font-size: clamp(30px, 5vw, 50px); margin-bottom: 18px; }
+.d-hakem h2 { font-family: var(--f-baslik); font-weight: 900; text-transform: uppercase; letter-spacing: .005em; line-height: 1.04; }
+.d-hakem .bolum h2 { font-size: clamp(36px, 6vw, 62px); }
 .hakkimda-govde { font-size: 18.5px; line-height: 1.7; }
 .hakkimda-govde p { margin: 0 0 1em; }
 
@@ -148,7 +150,7 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 
 /* 2 · gençlik: biniş kartı */
 .d-genclik { font-family: "Bricolage Grotesque", var(--f-govde); }
-.d-genclik .bolum h2, .g-genclik h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.02em; }
+.d-genclik h2, .g-genclik h1 { font-family: "Bricolage Grotesque", sans-serif; font-weight: 800; text-transform: none; letter-spacing: -.02em; }
 .g-genclik .yildizlar { position: absolute; right: -170px; top: -150px; width: 430px; z-index: -1; fill: #ffcc00; }
 .g-genclik h1 { font-size: clamp(46px, 9vw, 104px); line-height: .98; margin: 0 0 28px; max-width: 9em; }
 .bilet { display: grid; grid-template-columns: 1fr 210px; background: #fffdf5; color: #0b1b4d; border-radius: 18px; max-width: 820px; position: relative; transform: rotate(-1.5deg); box-shadow: 0 24px 50px rgba(0, 0, 0, .35); font-family: var(--f-daktilo); }
@@ -170,9 +172,9 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 
 /* 3 · mühendis: kod editörü */
 .d-muhendis { font-family: "JetBrains Mono", var(--f-daktilo); font-size: 15.5px; }
-.d-muhendis .bolum h2, .g-muhendis h1 { font-family: "JetBrains Mono", monospace; font-weight: 700; text-transform: none; }
-.d-muhendis .bolum h2 { font-size: clamp(24px, 3.6vw, 34px); }
-.d-muhendis .bolum h2::before { content: "## "; color: var(--v); }
+.d-muhendis h2, .g-muhendis h1 { font-family: "JetBrains Mono", monospace; font-weight: 700; text-transform: none; }
+.d-muhendis h2 { font-size: clamp(24px, 3.6vw, 34px); }
+.d-muhendis h2::before { content: "## "; color: var(--v); }
 .g-muhendis h1 { font-size: clamp(30px, 6vw, 62px); line-height: 1.12; margin: 0 0 26px; color: var(--v); }
 .g-muhendis h1 em { color: #fff; }
 .pencere { border: 1px solid #263445; border-radius: 10px; background: #111922; max-width: 820px; box-shadow: 0 30px 60px rgba(0, 0, 0, .5); }
@@ -189,7 +191,7 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 .d-muhendis .hakkimda-govde { font-size: 16.5px; }
 
 /* 4 · mihmandar: gelen yolcu tabelası */
-.d-mihmandar .bolum h2, .g-mihmandar h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
+.d-mihmandar h2, .g-mihmandar h1 { font-family: "Barlow Condensed", sans-serif; font-weight: 700; }
 .g-mihmandar .yon-levha { background: #ffcd00; color: #111; display: inline-flex; align-items: center; gap: 14px; font: 700 26px/1 "Barlow Condensed", sans-serif; letter-spacing: .04em; padding: 10px 18px 10px 12px; border-radius: 6px; margin: 0; }
 .g-mihmandar .yon-levha svg { width: 34px; height: 34px; }
 .g-mihmandar h1 { font-size: clamp(52px, 10.5vw, 124px); line-height: .96; text-transform: uppercase; margin: 22px 0 28px; }
@@ -208,9 +210,9 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 
 /* 5 · yapay zekâ: sohbet penceresi */
 .d-yz { background: radial-gradient(900px 600px at 85% 0%, #d9ccff 0, transparent 60%), radial-gradient(700px 500px at 0% 60%, #c8f5ff 0, transparent 60%), var(--zemin); background-repeat: no-repeat; }
-.d-yz .bolum h2, .g-yz h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -.02em; }
-.d-yz .bolum h2 em, .g-yz h1 em { font-style: italic; }
-.d-yz .bolum h2 { font-size: clamp(36px, 6vw, 60px); }
+.d-yz h2, .g-yz h1 { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; text-transform: none; letter-spacing: -.02em; }
+.d-yz h2 em, .g-yz h1 em { font-style: italic; }
+.d-yz h2 { font-size: clamp(36px, 6vw, 60px); }
 .g-yz h1 { font-size: clamp(54px, 11vw, 128px); line-height: .95; margin: 0 0 30px; max-width: 8.5em; }
 .g-yz .dugum { position: absolute; right: 0; top: 46%; width: 300px; opacity: .5; color: var(--v); z-index: -1; }
 .sohbet { max-width: 640px; display: grid; gap: 12px; }
@@ -225,7 +227,7 @@ h2 { font: 600 clamp(28px, 4.4vw, 46px)/1.1 var(--f-govde); letter-spacing: -.02
 .istem b { width: 42px; height: 42px; border-radius: 50%; background: var(--metin); color: #fff; display: grid; place-items: center; font-size: 19px; }
 .cipler { display: flex; gap: 8px; flex-wrap: wrap; margin: 18px 0 0; padding: 0; list-style: none; }
 .cipler li { font: 500 14px var(--f-daktilo); border: 1.5px solid var(--v); color: var(--v); padding: 7px 12px; border-radius: 999px; background: rgba(255, 255, 255, .6); }
-.d-yz .gunluk-kart { border-radius: 16px; background: #fff; border-color: #cfc4f3; overflow: hidden; }
+.d-yz .gunluk-kart { border-radius: 16px; background: #fff; border-color: #cfc4f3; }
 
 /* ———————————————————— dar ekran ———————————————————— */
 @media (max-width: 760px) {
@@ -258,9 +260,6 @@ html:not(.js) .js-gerek { display: none !important; }
 /* ince ayar */
 .k-mihmandar h3 { font-size: clamp(24px, 2.35vw, 33px); overflow-wrap: normal; }
 .k-hakem h3 { overflow-wrap: normal; }
-.sade .gunluk-kart { border: 1px solid var(--cizgi); border-radius: 12px; overflow: hidden; }
-.sade .gunluk-kart .gorsel { border-bottom: 1px solid var(--cizgi); }
-.sade .gunluk-kart .yer-tutucu { font: 600 64px/1 var(--f-govde); background: color-mix(in srgb, var(--metin) 5%, transparent); }
 @media (max-width: 760px) {
   .ust nav { gap: 2px; }
   .ust ul a, .ust button, .ust .dil { font-size: 13.5px; padding: 8px 6px; }
@@ -271,3 +270,22 @@ html:not(.js) .js-gerek { display: none !important; }
 .yon-dugme b { font: 600 12px/1 var(--f-daktilo); color: var(--soluk); }
 .yon-dugme[aria-current="true"] { background: var(--metin); border-color: var(--metin); color: var(--zemin); }
 .yon-dugme[aria-current="true"] b { color: inherit; }
+
+/* son revizeler */
+.d-hakem .gunluk-kart { border: 2px solid var(--metin); border-radius: 0; }
+.d-hakem .gunluk-kart .gorsel { border-bottom: 2px solid var(--metin); }
+.d-hakem .gunluk-kart .yer-tutucu { font: 900 84px/1 var(--f-baslik); background: repeating-linear-gradient(135deg, transparent 0 10px, var(--cizgi) 10px 11px); }
+.d-genclik .gunluk-kart { border-radius: 18px; border-color: rgba(255, 255, 255, .45); }
+.d-muhendis .gunluk-kart { border-color: #263445; background: #111922; border-radius: 10px; }
+.d-mihmandar .gunluk-kart { border-color: #343a44; border-radius: 10px; }
+.dunya .gunluk-bos { border-radius: 12px; }
+.d-hakem .gunluk-bos { border-radius: 0; }
+@media (max-width: 760px) {
+  .form h1, .g-hakem h1 { line-height: 1.1; }
+  .g-genclik .yildizlar { display: none; }
+  .dunya .damga { display: none; }
+  .pencere .cubuk span:not(.acik) { display: none; }
+  .pano .bs span:last-child { display: none; }
+  .pano .sr { grid-template-columns: 1fr; gap: 3px; padding: 6px 0; }
+  .flap b { font-size: 15px; }
+}
