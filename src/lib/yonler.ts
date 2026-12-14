@@ -1,12 +1,10 @@
 export type Yon = 'hepsi' | 'hakem' | 'genclik' | 'muhendis' | 'mihmandar' | 'yz';
 
-/** Her görevin kendi "dünyası": görev sayfasının zemini, metni ve vurgusu;
- *  `murekkep` ise ana sayfadaki krem kâğıt üzerinde o görevin mürekkep rengi. */
+/** Her görevin kendi "dünyası": sayfanın zemini, metni ve vurgusu. */
 export interface Tema {
   zemin: string;
   metin: string;
   vurgu: string;
-  murekkep: string;
   /** Forma numarası (kadrodaki sıra). */
   no: string;
 }
@@ -16,12 +14,12 @@ export const YONLER: readonly Yon[] = ['hepsi', 'hakem', 'genclik', 'muhendis', 
 export const KAGIT = '#f3ecdc';
 
 export const TEMA: Record<Yon, Tema> = {
-  hepsi: { zemin: KAGIT, metin: '#14233b', vurgu: '#1D3F6B', murekkep: '#1D3F6B', no: '∞' },
-  hakem: { zemin: KAGIT, metin: '#14233b', vurgu: '#14633c', murekkep: '#14633c', no: '1' },
-  genclik: { zemin: '#0b2a8a', metin: '#ffffff', vurgu: '#ffcc00', murekkep: '#1546b0', no: '2' },
-  muhendis: { zemin: '#0b0f14', metin: '#d6e2f0', vurgu: '#5cf2a0', murekkep: '#2b2f36', no: '3' },
-  mihmandar: { zemin: '#15181d', metin: '#ffffff', vurgu: '#ffcd00', murekkep: '#a34812', no: '4' },
-  yz: { zemin: '#f6f2ff', metin: '#1e1638', vurgu: '#5b34c9', murekkep: '#5b34c9', no: '5' },
+  hepsi: { zemin: '#fafaf7', metin: '#14181f', vurgu: '#1D3F6B', no: '∞' },
+  hakem: { zemin: KAGIT, metin: '#14233b', vurgu: '#14633c', no: '1' },
+  genclik: { zemin: '#0b2a8a', metin: '#ffffff', vurgu: '#ffcc00', no: '2' },
+  muhendis: { zemin: '#0b0f14', metin: '#d6e2f0', vurgu: '#5cf2a0', no: '3' },
+  mihmandar: { zemin: '#15181d', metin: '#ffffff', vurgu: '#ffcd00', no: '4' },
+  yz: { zemin: '#f6f2ff', metin: '#1e1638', vurgu: '#5b34c9', no: '5' },
 };
 
 export function yonuCoz(deger: string | null | undefined): Yon {
@@ -45,5 +43,5 @@ export function kontrast(on: string, arka: string): number {
 
 export function temaCss(yon: Yon): string {
   const t = TEMA[yon];
-  return (['zemin', 'metin', 'vurgu', 'murekkep'] as const).map((k) => `--${k}:${t[k]}`).join(';');
+  return (['zemin', 'metin', 'vurgu'] as const).map((k) => `--${k}:${t[k]}`).join(';');
 }

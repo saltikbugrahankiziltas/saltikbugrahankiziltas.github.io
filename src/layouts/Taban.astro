@@ -54,34 +54,29 @@ const ogGorsel = new URL('/og.png', site).href;
     <meta property="og:image:height" content="630" />
     <meta property="og:locale" content={dil === 'tr' ? 'tr_TR' : 'en_US'} />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0d1626" />
+    <meta name="theme-color" content="#fafaf7" />
     <script is:inline>document.documentElement.classList.add('js');try{if(localStorage.getItem('hareket')==='durdu')document.documentElement.dataset.hareket='durdu'}catch(e){}</script>
     <slot name="head" />
   </head>
-  <body class={yon === 'hepsi' ? 'form' : `dunya d-${yon}`}>
+  <body class={yon === 'hepsi' ? 'sade' : `dunya d-${yon}`}>
     <a class="atla" href="#icerik">{dil === 'tr' ? 'İçeriğe geç' : 'Skip to content'}</a>
-    <header class="skor">
+    <header class="ust">
       <nav class="sar" aria-label={t(dil, 'anaMenu')}>
-        <a class="marka" href={yol(dil, '/')}>SALTIK</a>
+        <a class="marka" href={yol(dil, '/')}>Saltık</a>
         <ul>
-          <li><a href={yol(dil, '/#alanlar')}>{t(dil, 'kadro')}</a></li>
           <li><a href={yol(dil, '/gunluk/')}>{t(dil, 'gunluk')}</a></li>
           <li><a href={yol(dil, '/cv/')}>{t(dil, 'cv')}</a></li>
+          <li><a href="#iletisim">{t(dil, 'iletisim')}</a></li>
         </ul>
-        <div class="saat js-gerek" id="saat" aria-hidden="true" data-d0={t(dil, 'devreBaslama')} data-d1={t(dil, 'devre1')} data-d2={t(dil, 'devre2')} data-d3={t(dil, 'devreUzatma')}>
-          <span class="devre" id="devre">{t(dil, 'devreBaslama')}</span><span class="dk" id="dk">00:00</span>
-        </div>
         <button class="js-gerek" type="button" id="hareket-dugme" data-durdur={t(dil, 'hareketiDurdur')} data-baslat={t(dil, 'hareketiBaslat')}>{t(dil, 'hareketiDurdur')}</button>
         <a class="dil" href={yol(digerDil, sayfaYolu)} hreflang={digerDil} lang={digerDil}>{t(dil, 'digerDil')}<span class="gizli"> ({t(dil, 'digerDilAd')})</span></a>
       </nav>
     </header>
-    <div class="tac js-gerek" aria-hidden="true"><i></i><b></b></div>
     <main id="icerik">
       <slot />
     </main>
     <script>
       import '../scripts/hareket.ts';
-      import '../scripts/saat.ts';
     </script>
   </body>
 </html>

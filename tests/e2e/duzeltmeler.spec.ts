@@ -9,31 +9,19 @@ test('yapışkan üst menü odaklanan öğeyi örtmez', async ({ page }) => {
 test.describe('JavaScript kapalı', () => {
   test.use({ javaScriptEnabled: false });
   test('çalışmayan düğme görünmez, animasyon durur', async ({ page }) => {
-    await page.goto('/');
+    await page.goto('/alanlar/muhendis/');
     await expect(page.locator('#hareket-dugme')).toBeHidden();
-    await expect(page.locator('#saat')).toBeHidden();
-    await expect(page.locator('#tabela')).not.toHaveAttribute('tabindex', /.*/);
-    await expect(page.locator('#tabela')).not.toHaveAttribute('role', /.*/);
-    await expect(page.locator('#duduk')).toHaveAttribute('href', '#alanlar');
     const anim = await page.locator('.imlec').first().evaluate((e) => getComputedStyle(e).animationName);
     expect(anim).toBe('none');
   });
 });
 
-test('JavaScript açıkken tabela düğme olarak çalışır', async ({ page }) => {
+test('JavaScript açıkken hareket düğmesi görünür', async ({ page }) => {
   await page.goto('/');
-  await expect(page.locator('#tabela')).toHaveAttribute('role', 'button');
   await expect(page.locator('#hareket-dugme')).toBeVisible();
 });
 
 test.describe('fikstür @fikstur', () => {
-  test('hepsini göster odağı günlük başlığına taşır', async ({ page }) => {
-    await page.goto('/?yon=hakem');
-    await page.locator('#filtre-bilgi button').focus();
-    await page.keyboard.press('Enter');
-    await expect(page.locator('#gunluk-baslik')).toBeFocused();
-  });
-
   test('günlük sayfası tüm fotoğrafları ve tam metni gösterir', async ({ page }) => {
     await page.goto('/gunluk/');
     const k = page.locator('.gunluk-kart[data-alan="genclik"]');

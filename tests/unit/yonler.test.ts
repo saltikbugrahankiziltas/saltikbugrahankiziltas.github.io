@@ -14,9 +14,10 @@ test('yön sırası', () => {
   expect(YONLER).toEqual(['hepsi', 'hakem', 'genclik', 'muhendis', 'mihmandar', 'yz']);
 });
 
-test('ana sayfa kâğıdı ve marka mürekkebi', () => {
-  expect(KAGIT).toBe('#f3ecdc');
-  expect(TEMA.hepsi).toMatchObject({ zemin: KAGIT, murekkep: '#1D3F6B', no: '∞' });
+test('ana sayfa nötr, hakem sayfası krem kâğıt', () => {
+  expect(TEMA.hepsi).toMatchObject({ zemin: '#fafaf7', vurgu: '#1D3F6B' });
+  expect(TEMA.hakem.zemin).toBe(KAGIT);
+  expect(TEMA.hepsi.zemin).not.toBe(TEMA.hakem.zemin);
 });
 
 test('forma numaraları 1–5', () => {
@@ -29,16 +30,13 @@ test('kontrast hesabı', () => {
 });
 
 test('temaCss değişkenleri', () => {
-  expect(temaCss('hakem')).toContain('--murekkep:#14633c');
+  expect(temaCss('hakem')).toContain('--vurgu:#14633c');
   expect(temaCss('genclik')).toContain('--zemin:#0b2a8a');
 });
 
 test.each(YONLER)('%s görevinde kontrast AA', (y) => {
   const t = TEMA[y];
-  // Görev sayfası: metin ve vurgu kendi zemininde okunur.
+  // Metin ve vurgu kendi zemininde okunur (sayfada ve ana sayfadaki kapı kartında).
   expect(kontrast(t.metin, t.zemin)).toBeGreaterThanOrEqual(4.5);
   expect(kontrast(t.vurgu, t.zemin)).toBeGreaterThanOrEqual(4.5);
-  // Ana sayfa: görevin mürekkebi krem kâğıtta okunur; üstüne beyaz yazı yazılabilir.
-  expect(kontrast(t.murekkep, KAGIT)).toBeGreaterThanOrEqual(4.5);
-  expect(kontrast('#ffffff', t.murekkep)).toBeGreaterThanOrEqual(4.5);
 });

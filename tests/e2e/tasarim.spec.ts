@@ -24,28 +24,6 @@ test('mihmandar tabelası ekran okuyucuya düz metin verir', async ({ page }) =>
   await expect(page.locator('.pano .flap').first()).toHaveAttribute('aria-hidden', 'true');
 });
 
-test('maç saati kaydırdıkça ilerler', async ({ page }) => {
-  await page.goto('/');
-  await expect(page.locator('#dk')).toHaveText('00:00');
-  await expect(page.locator('#devre')).toHaveText('BAŞLAMA');
-  await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: 'instant' }));
-  await expect(page.locator('#dk')).toHaveText('90+');
-  await expect(page.locator('#devre')).toHaveText('UZATMA');
-});
-
-test('en maç saati İngilizce', async ({ page }) => {
-  await page.goto('/en/');
-  await expect(page.locator('#devre')).toHaveText('KICK-OFF');
-  await expect(page.getByRole('heading', { level: 1 })).toContainText('One match');
-});
-
-test('düdük kadroya götürür', async ({ page }) => {
-  await page.goto('/');
-  await page.locator('#duduk').click();
-  await expect(page).toHaveURL(/#alanlar$/);
-  await expect(page.locator('#duduk')).toHaveClass(/caliyor/);
-});
-
 test('yazı tipleri siteden yüklenir, dışarıdan değil', async ({ page }) => {
   const dis: string[] = [];
   page.on('request', (r) => { if (!r.url().startsWith('http://localhost')) dis.push(r.url()); });

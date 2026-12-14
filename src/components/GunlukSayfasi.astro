@@ -13,7 +13,6 @@ const ogeler = await gunlukOgeleri(dil);
 <Taban dil={dil} baslik={`${t(dil, 'gunluk')} · Saltık`} sayfaYolu="/gunluk/">
   <section class="sayfa-bas">
     <div class="sar">
-      <div class="form-ust tek"><span>{t(dil, 'formAd')}</span><span>{t(dil, 'olaylar')}</span><span>{t(dil, 'formNo')}</span></div>
       <h1>{t(dil, 'gunluk')}</h1>
       <nav class="filtre" aria-label={t(dil, 'filtre')}>
         {YONLER.map((y) => (

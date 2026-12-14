@@ -1,7 +1,8 @@
 ---
+// Görev "kapıları": her kart, açtığı sayfanın rengini ve yazı tipini taşır.
 import { YONLER, TEMA, type Yon } from '../lib/yonler';
 import type { YonKaydi } from '../lib/veri';
-import { t, yol, type Dil } from '../lib/i18n';
+import { yol, type Dil } from '../lib/i18n';
 interface Props { dil: Dil; kayitlar: Record<Yon, YonKaydi>; haric?: Yon }
 const { dil, kayitlar, haric } = Astro.props;
 const alanlar = YONLER.filter((y) => y !== 'hepsi' && y !== haric);
@@ -10,11 +11,18 @@ const alanlar = YONLER.filter((y) => y !== 'hepsi' && y !== haric);
   {alanlar.map((y) => {
     const k = kayitlar[y];
     return (
-      <a class="alan" data-yon={y} href={yol(dil, `/alanlar/${y}/`)}>
-        <b class="no" aria-hidden="true">{TEMA[y].no}</b>
+      <a class={`alan k-${y}`} data-yon={y} href={yol(dil, `/alanlar/${y}/`)}>
+        <span class="no" aria-hidden="true">0{TEMA[y].no}</span>
+        <span class="imza" aria-hidden="true">
+          {y === 'hakem' && <><i class="sari"></i><i class="kirmizi"></i></>}
+          {y === 'genclik' && '★ ★ ★'}
+          {y === 'muhendis' && '>_'}
+          {y === 'mihmandar' && '↘'}
+          {y === 'yz' && <><i></i><i></i><i></i></>}
+        </span>
         <h3>{k.alanAdi}</h3>
         <p>{k.kisaOzet}</p>
-        {k.his && <small>{t(dil, k.his)} →</small>}
+        <span class="ok" aria-hidden="true">→</span>
       </a>
     );
   })}

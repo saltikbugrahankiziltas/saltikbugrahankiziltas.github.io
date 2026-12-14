@@ -17,7 +17,6 @@ export interface YonKaydi {
   kartRol: string;
   kartAlt: string;
   no: string;
-  murekkep: string;
   rol: string;
   taslak: boolean;
 }
@@ -46,7 +45,6 @@ export async function yonKayitlari(dil: Dil): Promise<Record<Yon, YonKaydi>> {
       kartRol: d.kartRol,
       kartAlt: d.kartAlt,
       no: TEMA[y].no,
-      murekkep: TEMA[y].murekkep,
       rol: y === 'hepsi' ? t(dil, 'roller') : t(dil, ROL[y]),
       taslak: d.taslak,
     };

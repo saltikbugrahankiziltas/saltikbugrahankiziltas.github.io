@@ -18,7 +18,6 @@ const kalemler = [
 <Taban dil={dil} baslik={`${t(dil, 'cv')} · Saltık`} sayfaYolu="/cv/">
   <section class="sayfa-bas">
     <div class="sar dar">
-      <div class="form-ust tek"><span>{t(dil, 'formAd')}</span><span>{t(dil, 'cvBag')}</span><span>{t(dil, 'formNo')}</span></div>
       <h1>{t(dil, 'cv')} <TaslakRozeti dil={dil} goster={cv.taslak} /></h1>
       {kalemler.map(({ b, l }) => (
         <>
